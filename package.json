@@ -1,0 +1,16 @@
+{
+  "name": "dimash-personal-website",
+  "version": "1.0.0",
+  "description": "Trilingual (KK/RU/EN) personal website — KBTU Software Engineering TSIS #01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/run-tests.mjs",
+    "serve": "node build.mjs && node tests/serve.mjs",
+    "release": "node build.mjs && node tests/run-tests.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
