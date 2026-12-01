@@ -1,0 +1,109 @@
+/* ==========================================================================
+   site.js — progressive enhancement only.
+   Every page is fully readable and navigable with JavaScript disabled:
+   pages are pre-rendered per language at build time, the language switcher is
+   a set of plain links and navigation is a plain list. This file adds the
+   mobile menu, the colour-scheme toggle, the language memory and a
+   motion-safe reveal animation.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var STORAGE_THEME = 'dimash.theme';
+  var STORAGE_LANG = 'dimash.lang';
+
+  /* ---------- 1. Colour scheme -------------------------------------------- */
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* private mode */ }
+  }
+
+  var storedTheme = safeGet(STORAGE_THEME);
+  if (storedTheme === 'dark' || storedTheme === 'light') {
+    root.setAttribute('data-theme', storedTheme);
+  }
+
+  function currentTheme() {
+    var explicit = root.getAttribute('data-theme');
+    if (explicit) return explicit;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  var themeToggle = document.querySelector('[data-theme-toggle]');
+  if (themeToggle) {
+    var syncToggle = function () {
+      var isDark = currentTheme() === 'dark';
+      themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      var label = isDark ? themeToggle.getAttribute('data-label-light') : themeToggle.getAttribute('data-label-dark');
+      if (label) { themeToggle.setAttribute('aria-label', label); themeToggle.setAttribute('title', label); }
+    };
+    syncToggle();
+    themeToggle.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      safeSet(STORAGE_THEME, next);
+      syncToggle();
+    });
+  }
+
+  /* ---------- 2. Mobile navigation ---------------------------------------- */
+  var navToggle = document.querySelector('[data-nav-toggle]');
+  var nav = document.getElementById('primary-navigation');
+  if (navToggle && nav) {
+    var setNav = function (open) {
+      nav.setAttribute('data-open', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = open ? navToggle.getAttribute('data-label-close') : navToggle.getAttribute('data-label-open');
+      if (label) navToggle.setAttribute('aria-label', label);
+    };
+    setNav(false);
+    navToggle.addEventListener('click', function () {
+      setNav(nav.getAttribute('data-open') !== 'true');
+    });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.getAttribute('data-open') === 'true') {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768) setNav(false);
+    });
+  }
+
+  /* ---------- 3. Remember the chosen language ----------------------------- */
+  var pageLang = root.getAttribute('lang');
+  if (pageLang) safeSet(STORAGE_LANG, pageLang);
+
+  var langLinks = document.querySelectorAll('[data-lang-link]');
+  Array.prototype.forEach.call(langLinks, function (link) {
+    link.addEventListener('click', function () {
+      safeSet(STORAGE_LANG, link.getAttribute('data-lang-link'));
+    });
+  });
+
+  /* ---------- 4. Motion-safe reveal --------------------------------------- */
+  var motionOk = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('.reveal');
+  if (!motionOk || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+}());
