@@ -162,7 +162,8 @@ check('T-A09', 'Every internal link and in-page anchor resolves', async () => {
     for (const href of hrefs) {
       if (/^(https?:|mailto:|tel:)/.test(href)) continue;
       links += 1;
-      const [path, hash] = href.split('#');
+      const [pathAndQuery, hash] = href.split('#');
+      const path = pathAndQuery.split('?')[0];
       /* Relative links resolve against the page; absolute ones (404.html only)
          resolve against the site root. */
       let rel;
@@ -332,6 +333,23 @@ check('T-A15', 'Page weight stays within the performance budget', async () => {
   const total = (css + js + page + img) / 1024;
   if (total > budgetKb) throw new Error(`first view ${total.toFixed(1)} kB exceeds ${budgetKb} kB`);
   return `first view ≈ ${total.toFixed(1)} kB (budget ${budgetKb} kB), zero external requests`;
+});
+
+check('T-A17', 'Cached assets are referenced with a content version', async () => {
+  let refs = 0;
+  for (const file of allHtml) {
+    const html = await readDist(file);
+    for (const m of html.matchAll(/(?:src|href)="([^"]*assets\/[^"]+)"/g)) {
+      const [path, query] = m[1].split('?');
+      refs += 1;
+      if (/\.(css|js)$/.test(path) && !/^v=[0-9a-f]{8}$/.test(query || '')) {
+        throw new Error(`${file}: ${m[1]} has no content version`);
+      }
+      const resolved = posix.normalize(posix.join(posix.dirname(file), path)).replace(/^\//, '');
+      if (!(await exists(resolved))) throw new Error(`${file}: missing asset ${path}`);
+    }
+  }
+  return `${refs} asset references resolve; every CSS and JS URL carries an 8-character content hash`;
 });
 
 /* ------------------------------------------------------------------ runner */

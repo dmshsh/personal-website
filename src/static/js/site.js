@@ -90,7 +90,32 @@
     });
   });
 
-  /* ---------- 4. Motion-safe reveal --------------------------------------- */
+
+  /* ---------- 4. In-page fragment links ----------------------------------- */
+  /* Landing on /contact.html#privacy must actually show the privacy section.
+     Two things can get in the way: the browser's own fragment scroll is
+     unreliable together with CSS smooth scrolling, and a section that is still
+     waiting for its reveal animation would be invisible when we arrive. Both
+     are handled here, and the target is focused so that screen-reader and
+     keyboard users continue from the right place (this also makes the skip
+     link move focus, not just the viewport). */
+  function goToFragment(hash) {
+    if (!hash || hash.length < 2) return;
+    var target;
+    try { target = document.querySelector(hash); } catch (e) { return; }
+    if (!target) return;
+    var section = target.closest ? target.closest('.reveal') : null;
+    if (section) section.classList.add('is-visible');
+    target.classList.add('is-visible');
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    target.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('load', function () { goToFragment(window.location.hash); });
+  window.addEventListener('hashchange', function () { goToFragment(window.location.hash); });
+
+  /* ---------- 5. Motion-safe reveal --------------------------------------- */
   var motionOk = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var targets = document.querySelectorAll('.reveal');
   if (!motionOk || !('IntersectionObserver' in window)) {

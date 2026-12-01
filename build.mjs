@@ -12,6 +12,7 @@
  */
 
 import { readFile, writeFile, mkdir, rm, readdir, copyFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -68,6 +69,21 @@ const gateway = await readFile(join(SRC, 'gateway.html'), 'utf8');
 const notFound = await readFile(join(SRC, '404.html'), 'utf8');
 
 const buildDate = (process.env.BUILD_DATE || new Date().toISOString().slice(0, 10));
+/* Static assets are cached for a month by .htaccess, so every reference carries
+   a short content hash: a changed file gets a new URL and reaches returning
+   visitors immediately, while unchanged files keep being served from cache. */
+const assetHashes = new Map();
+async function assetVersion(file) {
+  if (!assetHashes.has(file)) {
+    const bytes = await readFile(join(SRC, 'static', file));
+    assetHashes.set(file, createHash('sha256').update(bytes).digest('hex').slice(0, 8));
+  }
+  return assetHashes.get(file);
+}
+for (const file of ['css/styles.css', 'js/site.js', 'js/gateway.js', 'img/monogram.svg', 'img/favicon.svg']) {
+  await assetVersion(file);
+}
+
 const pageById = Object.fromEntries(pages.map((p) => [p.id, p]));
 /** Absolute, host-root path of a page (used for canonical URLs and sitemap). */
 const urlFor = (lang, pageId) => {
@@ -97,7 +113,15 @@ function interpolate(template, lang, fromPath) {
   return template
     .replace(/\{\{t:([a-zA-Z0-9_.]+)\}\}/g, (_, key) => esc(lookup(locales[lang], key, lang)))
     .replace(/\{\{url:([a-zA-Z0-9_]+)\}\}/g, (_, id) => relFrom(fromPath, urlFor(lang, id)))
-    .replace(/\{\{ASSET:([a-zA-Z0-9_./-]+)\}\}/g, (_, file) => relFrom(fromPath, `/assets/${file}`))
+    .replace(/\{\{ROOTASSET:([a-zA-Z0-9_./-]+)\}\}/g, (_, file) => {
+      /* 404.html is served at any path depth, so its assets stay root-absolute. */
+      const version = assetHashes.get(file);
+      return `/assets/${file}` + (version ? `?v=${version}` : '');
+    })
+    .replace(/\{\{ASSET:([a-zA-Z0-9_./-]+)\}\}/g, (_, file) => {
+      const version = assetHashes.get(file);
+      return relFrom(fromPath, `/assets/${file}`) + (version ? `?v=${version}` : '');
+    })
     .replace(/\{\{(kk|ru|en):([a-zA-Z0-9_.]+)\}\}/g, (_, l, key) => esc(lookup(locales[l], key, l)));
 }
 
