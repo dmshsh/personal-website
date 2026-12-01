@@ -1,0 +1,55 @@
+# ============================================================================
+#  Apache configuration for InfinityFree shared hosting
+#  Goals: HTTPS only, correct UTF-8 declaration, friendly error page,
+#         sensible caching and a few low-cost security headers.
+# ============================================================================
+
+# --- 1. Force HTTPS -------------------------------------------------------
+# InfinityFree terminates TLS in front of Apache, so the original scheme
+# arrives in X-Forwarded-Proto; HTTPS is also checked for other setups.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http [OR]
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L,QSA]
+</IfModule>
+
+# --- 2. Character encoding ------------------------------------------------
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .html .css .js .json .svg .txt .xml
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# --- 3. Error pages -------------------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# --- 4. Directory behaviour ----------------------------------------------
+DirectoryIndex index.html
+Options -Indexes
+
+# --- 5. Security headers --------------------------------------------------
+# The site loads no third-party resources, so a strict policy costs nothing.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# --- 6. Caching -----------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# --- 7. Compression -------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript image/svg+xml
+</IfModule>

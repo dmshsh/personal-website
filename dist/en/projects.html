@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Dinmukhammed Amangeldy</title>
+  <meta name="description" content="Projects by Dinmukhammed Amangeldy: the Qolay restaurant platform, the Jetker auto-parts store, the Qlinque marketplace, university work and this trilingual website.">
+  <meta name="author" content="Dinmukhammed Amangeldy">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a5c55">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <!-- canonical/alternate links are added once the public URL is configured -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dinmukhammed Amangeldy">
+  <meta property="og:title" content="Projects — Dinmukhammed Amangeldy">
+  <meta property="og:description" content="Projects by Dinmukhammed Amangeldy: the Qolay restaurant platform, the Jetker auto-parts store, the Qlinque marketplace, university work and this trilingual website.">
+  <meta property="og:locale" content="en_US">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/monogram.svg" alt="Monogram of the letters D A" width="34" height="34">
+        <span class="brand__name">Dinmukhammed Amangeldy<span>Information Systems · KBTU</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation"
+              data-label-open="Open navigation menu" data-label-close="Close navigation menu" aria-label="Open navigation menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+      </button>
+
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../kk/projects.html" lang="kk" hreflang="kk" data-lang-link="kk" title="Қазақша" aria-label="Қазақша">ҚАЗ</a>
+          <a href="../ru/projects.html" lang="ru" hreflang="ru" data-lang-link="ru" title="Русский" aria-label="Русский">РУС</a>
+          <a href="projects.html" lang="en" hreflang="en" data-lang-link="en" aria-current="true" title="English" aria-label="English">ENG</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
+                data-label-dark="Switch to dark appearance" data-label-light="Switch to light appearance"
+                aria-label="Switch to dark appearance" title="Switch to dark appearance">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="interests.html">Interests</a></li>
+          <li><a href="future.html">Plans</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="container">
+  <h1>Projects</h1>
+  <p class="lede">Three kinds of work are listed here: commercial products that are in production use, university projects, and concepts I explored for study. Each entry states my own role honestly; commercial source code stays private, so only links that are safe to publish are shown.</p>
+</section>
+
+<section class="container reveal" aria-labelledby="commercial-heading">
+  <h2 id="commercial-heading">In production</h2>
+
+  <article class="project">
+    <h3>Qolay — restaurant management platform <span class="badge">In production</span></h3>
+    <p>A multi-module management system for restaurants: QR menus, an administration panel, a kitchen display and a waiter interface. My main commercial project.</p>
+    <p>Built the warehouse module — stock remainders, transfers and movement pages with expandable rows and Excel export — refactored the product picker dialog, and implemented the bonus and loyalty subsystem: PostgreSQL schema, a NestJS service with pessimistic locking, and React hooks on the client.</p>
+    <dl>
+      <dt>My role</dt><dd>Full-stack developer, front-end focused</dd>
+      <dt>Stack</dt><dd>Next.js, TypeScript, Redux Toolkit, RTK Query, TailwindCSS, NestJS, PostgreSQL</dd>
+      <dt>Link</dt><dd class="muted">Private commercial repository — no public link</dd>
+    </dl>
+  </article>
+
+  <article class="project">
+    <h3>Jetker — auto-parts e-commerce <span class="badge">In production</span></h3>
+    <p>An online store for automotive spare parts, the second product I have contributed to in a commercial team.</p>
+    <dl>
+      <dt>My role</dt><dd>Front-end developer</dd>
+      <dt>Stack</dt><dd>Next.js, React, TypeScript</dd>
+      <dt>Link</dt><dd class="muted">Private commercial repository — no public link</dd>
+    </dl>
+  </article>
+
+  <article class="project">
+    <h3>Qlinque — influencer marketing marketplace <span class="badge badge--muted">In development</span></h3>
+    <p>A marketplace that connects brands and content creators in Kazakhstan and Central Asia, built with a team of four developers.</p>
+    <p>Search-engine optimisation inside the Next.js App Router, a colour-extraction feature that derives profile-card palettes from an image with the Canvas API, and work on the scoring, pricing and reliability algorithms together with escrow payments.</p>
+    <dl>
+      <dt>My role</dt><dd>Developer in a four-person team</dd>
+      <dt>Stack</dt><dd>Next.js and NestJS monorepo, PostgreSQL, CloudPayments KZ</dd>
+      <dt>Link</dt><dd class="muted">Private commercial repository — no public link</dd>
+    </dl>
+  </article>
+</section>
+
+<section class="container reveal" aria-labelledby="own-heading">
+  <h2 id="own-heading">Concept</h2>
+
+  <article class="project">
+    <h3>Tiu — review tags for local businesses (concept) <span class="badge badge--muted">Concept</span></h3>
+    <p>A concept for NFC and QR tags that help cafés and service businesses collect reviews, with a redirect service that counts how many visitors used the tag.</p>
+    <p>Designed a single application with a redirect route, a client login and a statistics dashboard, and analysed it as a case study for the Business Intelligence course. It is a study concept, not an operating business.</p>
+    <dl>
+      <dt>My role</dt><dd>Author of the concept and the technical design</dd>
+      <dt>Stack</dt><dd>Next.js, Neon PostgreSQL, Vercel</dd>
+    </dl>
+  </article>
+
+  <article class="project">
+    <h3>This website <span class="badge">Course practice</span></h3>
+    <p>A trilingual personal website generated from HTML templates and three locale files by a dependency-free build script, checked by automated tests and deployed to free hosting over HTTPS.</p>
+    <dl>
+      <dt>My role</dt><dd>Requirements, design, implementation, testing and deployment</dd>
+      <dt>Stack</dt><dd>HTML, CSS, JavaScript, Node.js build script, InfinityFree hosting</dd>
+      <dt>Link</dt>
+      <dd><a href="https://github.com/dmshsh/personal-website" rel="noopener noreferrer" target="_blank">Source code on GitHub</a></dd>
+    </dl>
+  </article>
+</section>
+
+<section class="container reveal" aria-labelledby="university-heading">
+  <h2 id="university-heading">University</h2>
+
+  <article class="project">
+    <h3>Inventory Shop — full-stack university project <span class="badge badge--muted">University</span></h3>
+    <p>A shop application built for university laboratory work.</p>
+    <dl>
+      <dt>My role</dt><dd>Sole developer</dd>
+      <dt>Stack</dt><dd>Django REST Framework, Angular 17, PostgreSQL</dd>
+    </dl>
+  </article>
+
+  <article class="project">
+    <h3>Food Delivery System — database team project <span class="badge badge--muted">University</span></h3>
+    <p>A university database project for a food-delivery domain, defended as a team.</p>
+    <dl>
+      <dt>My role</dt><dd>Keys and data-integrity rules</dd>
+      <dt>Stack</dt><dd>SQLite, SQL</dd>
+    </dl>
+  </article>
+
+  <article class="project">
+    <h3>Smart Campus — course practice <span class="badge badge--muted">Course practice</span></h3>
+    <p>A room-availability application for a campus, built step by step across the weekly practices of the AI-Driven Software Engineering course.</p>
+    <dl>
+      <dt>My role</dt><dd>Student author</dd>
+      <dt>Stack</dt><dd>AI coding platform, web stack</dd>
+    </dl>
+  </article>
+</section>
+
+  </main>
+
+  <footer class="site-footer" aria-label="Site information">
+    <div class="site-footer__inner">
+      <div>
+        <p style="margin:0">© 2026 Dinmukhammed Amangeldy</p>
+        <p style="margin:0"><small>KBTU · Software Engineering · TSIS #01 · Last updated: 2026-12-01</small></p>
+      </div>
+      <nav aria-label="Useful links">
+        <ul>
+          <li><a href="contact.html#privacy">Privacy statement</a></li>
+          <li><a href="https://github.com/dmshsh" rel="noopener noreferrer me" target="_blank">GitHub</a></li>
+          <li><small>Source code: MIT license</small></li>
+        </ul>
+        <p style="margin:.4rem 0 0"><small>Hand-written HTML, CSS and JavaScript. No trackers.</small></p>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
