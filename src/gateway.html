@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{en:gateway.title}}</title>
+  <meta name="description" content="{{en:gateway.desc}}">
+  <meta name="author" content="{{en:brand.name}}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a5c55">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="{{ASSET:img/favicon.svg}}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ASSET:css/styles.css}}">
+{{HEAD_LINKS}}
+</head>
+<body>
+  <main class="gateway" id="main">
+    <div class="gateway__card">
+      <img src="{{ASSET:img/monogram.svg}}" alt="{{en:a11y.logo_alt}}" width="72" height="72" style="border-radius:16px">
+      <h1>{{en:gateway.heading}}</h1>
+      <p class="muted" lang="kk">{{kk:gateway.sub}}</p>
+      <p class="muted" lang="ru">{{ru:gateway.sub}}</p>
+      <p class="muted" lang="en">{{en:gateway.sub}}</p>
+      <nav aria-label="{{en:a11y.lang_label}}">
+        <ul class="gateway__list">
+          <li><a href="kk/index.html" lang="kk" hreflang="kk" data-lang-link="kk">{{kk:gateway.kk}}<small>{{kk:gateway.kk_note}}</small></a></li>
+          <li><a href="ru/index.html" lang="ru" hreflang="ru" data-lang-link="ru">{{ru:gateway.ru}}<small>{{ru:gateway.ru_note}}</small></a></li>
+          <li><a href="en/index.html" lang="en" hreflang="en" data-lang-link="en">{{en:gateway.en}}<small>{{en:gateway.en_note}}</small></a></li>
+        </ul>
+      </nav>
+      <p style="margin-top:1.4rem"><small class="muted">{{en:gateway.hint}}</small></p>
+    </div>
+  </main>
+  <script src="{{ASSET:js/site.js}}" defer></script>
+  <script src="{{ASSET:js/gateway.js}}" defer></script>
+</body>
+</html>

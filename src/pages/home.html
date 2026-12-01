@@ -1,0 +1,62 @@
+<section class="container hero">
+  <p class="hero__eyebrow">{{t:home.eyebrow}}</p>
+  <h1>{{t:home.h1}}</h1>
+  <p class="hero__lead">{{t:home.lead}}</p>
+  <p class="hero__meta">
+    <span aria-hidden="true">📍</span><span>{{t:home.meta_place}}</span>
+    <span aria-hidden="true">·</span><span>{{t:home.meta_study}}</span>
+    <span aria-hidden="true">·</span><span>{{t:home.meta_exp}}</span>
+  </p>
+  <p class="actions">
+    <a class="btn" href="{{url:projects}}">{{t:home.cta_projects}}</a>
+    <a class="btn btn--ghost" href="{{url:contact}}">{{t:home.cta_contact}}</a>
+  </p>
+  <p class="note">{{t:home.lang_note}}</p>
+</section>
+
+<section class="container reveal" aria-labelledby="now-heading">
+  <h2 id="now-heading">{{t:home.now_h2}}</h2>
+  <ul class="cards">
+    <li class="card">
+      <span class="card__label">{{t:home.now_1_label}}</span>
+      <h3>{{t:home.now_1_title}}</h3>
+      <p>{{t:home.now_1_text}}</p>
+    </li>
+    <li class="card">
+      <span class="card__label">{{t:home.now_2_label}}</span>
+      <h3>{{t:home.now_2_title}}</h3>
+      <p>{{t:home.now_2_text}}</p>
+    </li>
+    <li class="card">
+      <span class="card__label">{{t:home.now_3_label}}</span>
+      <h3>{{t:home.now_3_title}}</h3>
+      <p>{{t:home.now_3_text}}</p>
+    </li>
+  </ul>
+</section>
+
+<section class="container reveal" aria-labelledby="glance-heading">
+  <h2 id="glance-heading">{{t:home.highlights_h2}}</h2>
+  <ul class="cards">
+    <li class="card"><span class="card__label">{{t:home.hl_1_label}}</span><p>{{t:home.hl_1_text}}</p></li>
+    <li class="card"><span class="card__label">{{t:home.hl_2_label}}</span><p>{{t:home.hl_2_text}}</p></li>
+    <li class="card"><span class="card__label">{{t:home.hl_3_label}}</span><p>{{t:home.hl_3_text}}</p></li>
+    <li class="card"><span class="card__label">{{t:home.hl_4_label}}</span><p>{{t:home.hl_4_text}}</p></li>
+  </ul>
+</section>
+
+<section class="container reveal" aria-labelledby="map-heading">
+  <h2 id="map-heading">{{t:home.map_h2}}</h2>
+  <dl class="project" style="margin-top:1rem">
+    <dt><a href="{{url:education}}">{{t:nav.education}}</a></dt>
+    <dd class="muted">{{t:home.map_education}}</dd>
+    <dt><a href="{{url:projects}}">{{t:nav.projects}}</a></dt>
+    <dd class="muted">{{t:home.map_projects}}</dd>
+    <dt><a href="{{url:interests}}">{{t:nav.interests}}</a></dt>
+    <dd class="muted">{{t:home.map_interests}}</dd>
+    <dt><a href="{{url:future}}">{{t:nav.future}}</a></dt>
+    <dd class="muted">{{t:home.map_future}}</dd>
+    <dt><a href="{{url:contact}}">{{t:nav.contact}}</a></dt>
+    <dd class="muted">{{t:home.map_contact}}</dd>
+  </dl>
+</section>
