@@ -1,0 +1,301 @@
+{
+  "lang": { "code": "en", "name": "English", "native": "English", "dir": "ltr", "short": "ENG" },
+
+  "a11y": {
+    "skip": "Skip to main content",
+    "nav_label": "Main navigation",
+    "menu": "Menu",
+    "menu_open": "Open navigation menu",
+    "menu_close": "Close navigation menu",
+    "theme_dark": "Switch to dark appearance",
+    "theme_light": "Switch to light appearance",
+    "lang_label": "Language",
+    "lang_current": "Current language",
+    "logo_alt": "Monogram of the letters D A",
+    "footer_label": "Site information"
+  },
+
+  "brand": { "name": "Dinmukhammed Amangeldy", "tagline": "Information Systems · KBTU" },
+
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "interests": "Interests",
+    "future": "Plans",
+    "contact": "Contact"
+  },
+
+  "footer": {
+    "copyright": "© 2026 Dinmukhammed Amangeldy",
+    "course": "KBTU · Software Engineering · TSIS #01",
+    "updated": "Last updated",
+    "links_label": "Useful links",
+    "privacy": "Privacy statement",
+    "github": "GitHub",
+    "source": "Source code: MIT license",
+    "built": "Hand-written HTML, CSS and JavaScript. No trackers."
+  },
+
+  "gateway": {
+    "title": "Choose a language — Тілді таңдаңыз — Выберите язык",
+    "desc": "Personal website of Dinmukhammed Amangeldy, Information Systems student at KBTU. Available in Kazakh, Russian and English.",
+    "heading": "Dinmukhammed Amangeldy",
+    "sub": "Please choose a language",
+    "kk": "Қазақша",
+    "kk_note": "Kazakh version of the website",
+    "ru": "Русский",
+    "ru_note": "Russian version of the website",
+    "en": "English",
+    "en_note": "English version of the website",
+    "hint": "Your choice is remembered in this browser only. You can change the language on every page."
+  },
+
+  "home": {
+    "title": "Dinmukhammed Amangeldy — Information Systems student at KBTU",
+    "desc": "Personal website of Dinmukhammed Amangeldy: third-year Information Systems student at KBTU in Almaty and web developer working with Next.js, NestJS and PostgreSQL.",
+    "eyebrow": "Personal website",
+    "h1": "Dinmukhammed Amangeldy",
+    "lead": "I am a third-year Information Systems student at KBTU in Almaty and a web developer with about a year of commercial experience. I build web products with Next.js and TypeScript on the front end and NestJS with PostgreSQL on the back end.",
+    "meta_place": "Almaty, Kazakhstan",
+    "meta_study": "KBTU · Information Systems · 3rd year",
+    "meta_exp": "≈1 year of commercial development",
+    "cta_projects": "See my projects",
+    "cta_contact": "Get in touch",
+    "lang_note": "This website is published in Kazakh, Russian and English. The language switcher is in the header of every page.",
+
+    "now_h2": "What I am doing now",
+    "now_1_label": "Studying",
+    "now_1_title": "Third year at KBTU",
+    "now_1_text": "Information Systems at the School of Information Technology and Engineering. Current courses include AI-Driven Software Engineering, Cybersecurity Essentials and Business Intelligence.",
+    "now_2_label": "Building",
+    "now_2_title": "Production web products",
+    "now_2_text": "Warehouse and loyalty modules for Qolay, a restaurant management platform, and an influencer-marketing marketplace called Qlinque together with a team of four developers.",
+    "now_3_label": "Learning",
+    "now_3_title": "Backend depth, then operations",
+    "now_3_text": "Transactions, locking and query performance in PostgreSQL and NestJS; next steps are containerised delivery with Docker and CI/CD pipelines.",
+
+    "highlights_h2": "At a glance",
+    "hl_1_label": "Education",
+    "hl_1_text": "KBTU, bachelor's programme in Information Systems. Before that, the Specialized Physics and Mathematics Lyceum No. 165 in Almaty.",
+    "hl_2_label": "Experience",
+    "hl_2_text": "About one year of commercial development, with contributions to two products that are in production use.",
+    "hl_3_label": "Main stack",
+    "hl_3_text": "Next.js, React, TypeScript, Redux Toolkit and RTK Query, TailwindCSS; NestJS and PostgreSQL on the server side.",
+    "hl_4_label": "Languages",
+    "hl_4_text": "Russian as my main language of communication, English at C1 (IELTS 7.0), Kazakh at A2 and improving.",
+
+    "map_h2": "Where to go next",
+    "map_education": "Study path, the lyceum I graduated from and the coursework I have completed.",
+    "map_projects": "Commercial, university and concept projects with my exact role in each.",
+    "map_interests": "3D graphics, video rendering, collecting and other interests outside code.",
+    "map_future": "What I plan to study and build in the next few years.",
+    "map_contact": "How to reach me, plus the privacy statement for this website."
+  },
+
+  "education": {
+    "title": "Education — Dinmukhammed Amangeldy",
+    "desc": "Education of Dinmukhammed Amangeldy: Information Systems at KBTU, the Specialized Physics and Mathematics Lyceum No. 165 in Almaty, and completed university coursework.",
+    "h1": "Education",
+    "lead": "My study path runs from a physics and mathematics lyceum in Almaty to the Information Systems programme at KBTU. Below are the institutions and the coursework I have already completed.",
+
+    "tl_h2": "Study path",
+    "kbtu_title": "Kazakh-British Technical University (KBTU)",
+    "kbtu_meta": "Almaty · Bachelor's degree · Information Systems · third year, in progress",
+    "kbtu_text": "School of Information Technology and Engineering. The programme covers software engineering, object-oriented programming, databases, computer networks, operating systems and information security, with a large share of practical project work.",
+    "kbtu_tag_1": "Software engineering",
+    "kbtu_tag_2": "Databases",
+    "kbtu_tag_3": "Computer networks",
+    "kbtu_tag_4": "Information security",
+
+    "lyceum_title": "Specialized Physics and Mathematics Lyceum No. 165",
+    "lyceum_meta": "Almaty · secondary education · physics and mathematics focus · completed",
+    "lyceum_text": "An extended programme in mathematics and physics. This is where the habit of working through a problem formally — before writing any code — comes from.",
+    "lyceum_tag_1": "Mathematics",
+    "lyceum_tag_2": "Physics",
+
+    "courses_h2": "Completed coursework",
+    "courses_intro": "A selected portfolio of university subjects and what I actually produced in each of them.",
+    "table_caption": "Selected completed subjects and the work delivered in each",
+    "th_subject": "Subject",
+    "th_work": "What I did",
+
+    "c1_subject": "Object-Oriented Programming (Java)",
+    "c1_work": "Collections, exceptions, interfaces and abstract classes, GoF design patterns, SOLID principles and UML modelling. Finished with a project that I later audited and refactored myself.",
+    "c2_subject": "Databases",
+    "c2_work": "Relational design, normalisation and SQL. In the team project “Food Delivery System” (SQLite) I was responsible for primary and foreign keys and for the data-integrity rules.",
+    "c3_subject": "Web development (Django REST Framework, Angular)",
+    "c3_work": "A full-stack “Inventory Shop” application: a REST API built up from plain JSON views to viewsets and generic views, with an Angular 17 front end.",
+    "c4_subject": "Computer networks (Cisco Packet Tracer)",
+    "c4_work": "VLANs and inter-VLAN routing, static routing and OSPF, DHCP and NAT/PAT, VLSM and IPv6 addressing, EtherChannel and STP — completed as a lab track.",
+    "c5_subject": "Cybersecurity Essentials",
+    "c5_work": "Threat models, basic cryptography, access control and security policies, studied module by module with practical checks.",
+    "c6_subject": "AI-Driven Software Engineering",
+    "c6_work": "Weekly practice on a “Smart Campus” room-availability application built with an AI coding platform, including a language-model feature that explains why a room is unavailable. This website is the individual study project for the same course.",
+    "c7_subject": "Business Intelligence",
+    "c7_work": "An analytical report on a review-collection service concept: data sources, metrics, unit economics and reporting.",
+    "c8_subject": "Kazakh language (A2, LAN 1115)",
+    "c8_work": "Grammar including direct and indirect speech, with topics on cultural heritage, ecology and family values. Finished with the course examination.",
+
+    "privacy_note": "No grades, transcripts or scanned documents are published on this website. See the privacy statement on the contact page."
+  },
+
+  "projects": {
+    "title": "Projects — Dinmukhammed Amangeldy",
+    "desc": "Projects by Dinmukhammed Amangeldy: the Qolay restaurant platform, the Jetker auto-parts store, the Qlinque marketplace, university work and this trilingual website.",
+    "h1": "Projects",
+    "lead": "Three kinds of work are listed here: commercial products that are in production use, university projects, and concepts I explored for study. Each entry states my own role honestly; commercial source code stays private, so only links that are safe to publish are shown.",
+
+    "label_role": "My role",
+    "label_stack": "Stack",
+    "label_link": "Link",
+    "no_link": "Private commercial repository — no public link",
+    "badge_production": "In production",
+    "badge_dev": "In development",
+    "badge_university": "University",
+    "badge_concept": "Concept",
+    "badge_course": "Course practice",
+
+    "qolay_title": "Qolay — restaurant management platform",
+    "qolay_text": "A multi-module management system for restaurants: QR menus, an administration panel, a kitchen display and a waiter interface. My main commercial project.",
+    "qolay_role": "Full-stack developer, front-end focused",
+    "qolay_stack": "Next.js, TypeScript, Redux Toolkit, RTK Query, TailwindCSS, NestJS, PostgreSQL",
+    "qolay_did": "Built the warehouse module — stock remainders, transfers and movement pages with expandable rows and Excel export — refactored the product picker dialog, and implemented the bonus and loyalty subsystem: PostgreSQL schema, a NestJS service with pessimistic locking, and React hooks on the client.",
+
+    "jetker_title": "Jetker — auto-parts e-commerce",
+    "jetker_text": "An online store for automotive spare parts, the second product I have contributed to in a commercial team.",
+    "jetker_role": "Front-end developer",
+    "jetker_stack": "Next.js, React, TypeScript",
+
+    "qlinque_title": "Qlinque — influencer marketing marketplace",
+    "qlinque_text": "A marketplace that connects brands and content creators in Kazakhstan and Central Asia, built with a team of four developers.",
+    "qlinque_role": "Developer in a four-person team",
+    "qlinque_stack": "Next.js and NestJS monorepo, PostgreSQL, CloudPayments KZ",
+    "qlinque_did": "Search-engine optimisation inside the Next.js App Router, a colour-extraction feature that derives profile-card palettes from an image with the Canvas API, and work on the scoring, pricing and reliability algorithms together with escrow payments.",
+
+    "tiu_title": "Tiu — review tags for local businesses (concept)",
+    "tiu_text": "A concept for NFC and QR tags that help cafés and service businesses collect reviews, with a redirect service that counts how many visitors used the tag.",
+    "tiu_role": "Author of the concept and the technical design",
+    "tiu_stack": "Next.js, Neon PostgreSQL, Vercel",
+    "tiu_did": "Designed a single application with a redirect route, a client login and a statistics dashboard, and analysed it as a case study for the Business Intelligence course. It is a study concept, not an operating business.",
+
+    "inventory_title": "Inventory Shop — full-stack university project",
+    "inventory_text": "A shop application built for university laboratory work.",
+    "inventory_role": "Sole developer",
+    "inventory_stack": "Django REST Framework, Angular 17, PostgreSQL",
+
+    "fds_title": "Food Delivery System — database team project",
+    "fds_text": "A university database project for a food-delivery domain, defended as a team.",
+    "fds_role": "Keys and data-integrity rules",
+    "fds_stack": "SQLite, SQL",
+
+    "campus_title": "Smart Campus — course practice",
+    "campus_text": "A room-availability application for a campus, built step by step across the weekly practices of the AI-Driven Software Engineering course.",
+    "campus_role": "Student author",
+    "campus_stack": "AI coding platform, web stack",
+
+    "site_title": "This website",
+    "site_text": "A trilingual personal website generated from HTML templates and three locale files by a dependency-free build script, checked by automated tests and deployed to free hosting over HTTPS.",
+    "site_role": "Requirements, design, implementation, testing and deployment",
+    "site_stack": "HTML, CSS, JavaScript, Node.js build script, InfinityFree hosting",
+    "site_link_text": "Source code on GitHub"
+  },
+
+  "interests": {
+    "title": "Interests and achievements — Dinmukhammed Amangeldy",
+    "desc": "Interests, achievements and extracurricular activities of Dinmukhammed Amangeldy: 3D graphics in Autodesk Maya, video rendering, IELTS 7.0 and team product work.",
+    "h1": "Interests and achievements",
+    "lead": "Things I do outside the editor, and the results I am comfortable putting my name to.",
+
+    "hobbies_h2": "Interests",
+    "h1_title": "3D graphics in Autodesk Maya",
+    "h1_text": "Modelling, particle and fluid simulation and visual effects. Working with simulations is a good reminder that an elegant setup still has to survive a long render.",
+    "h2_title": "Video rendering with FFmpeg",
+    "h2_text": "Assembling and converting render output from the command line: codecs, frame rates and automation of repetitive export steps.",
+    "h3_title": "Collecting Funko Pop figures",
+    "h3_text": "A small collection that lives on my desk and grows slowly.",
+    "h4_title": "Counter-Strike 2",
+    "h4_text": "My way of resting between study blocks, usually with the same group of friends.",
+
+    "achievements_h2": "Achievements",
+    "a1": "IELTS 7.0 — C1 level of English.",
+    "a2": "About one year of commercial development experience, with contributions to two products that real businesses use every day.",
+    "a3": "Shipped the warehouse module and the bonus and loyalty subsystem of a restaurant management platform into production.",
+    "a4": "Completed the A2 Kazakh language course at KBTU, including its examination.",
+    "a5": "Completed a full Cisco Packet Tracer laboratory track covering VLANs, OSPF, NAT, DHCP, VLSM and IPv6.",
+    "a6": "Delivered a commercial landing page for a pharmaceutical company as an internship assignment.",
+
+    "extra_h2": "Extracurricular activities",
+    "e1_title": "Product team of four",
+    "e1_text": "Working on the Qlinque marketplace outside university hours: pitch materials, algorithm documentation and the build itself.",
+    "e2_title": "Weekly engineering practice",
+    "e2_text": "The AI-Driven Software Engineering course at KBTU, where every week adds a feature to one application and a written record of how it was produced.",
+    "e3_title": "Self-directed roadmaps",
+    "e3_text": "A four-phase NestJS roadmap that I followed and applied directly to a production codebase, plus network and security self-study tracks."
+  },
+
+  "future": {
+    "title": "Future plans — Dinmukhammed Amangeldy",
+    "desc": "Study and career plans of Dinmukhammed Amangeldy: backend engineering with NestJS and PostgreSQL, DevOps practice, mobile development with Flutter.",
+    "h1": "Future plans",
+    "lead": "A short, honest roadmap: what I am working towards this year, in the next two or three years, and after graduation.",
+
+    "p1_label": "This academic year",
+    "p1_title": "Finish the third year and go deeper on the server side",
+    "p1_text": "Complete the current courses, and move from “it works” to “I can explain why it works” in PostgreSQL and NestJS: transactions, isolation levels, locking strategies and query performance.",
+    "p2_label": "Next one to two years",
+    "p2_title": "Operations and delivery",
+    "p2_text": "Build real DevOps practice around the code I already write: Docker images, CI/CD pipelines, Nginx configuration, deployment on a VPS, backups and basic monitoring.",
+    "p3_label": "Two to three years",
+    "p3_title": "Backend engineer, then mobile",
+    "p3_text": "Work as a backend-leaning engineer on a product team, and add mobile development with Flutter, which fits the Kazakhstani market better than the alternatives I compared.",
+    "p4_label": "Longer term",
+    "p4_title": "Ship a product of my own",
+    "p4_text": "Take one of my own ideas — most likely the review-collection service — from a study concept to a product with paying customers, with the engineering discipline I am learning now.",
+
+    "study_h2": "Languages and study goals",
+    "s1": "Kazakh from A2 to B1, continuing with university courses and daily practice.",
+    "s2": "Keep English at C1 and use it as the working language for documentation and interviews.",
+    "s3": "Read one engineering book or specification per month and write a short summary of each."
+  },
+
+  "contact": {
+    "title": "Contact and privacy — Dinmukhammed Amangeldy",
+    "desc": "How to contact Dinmukhammed Amangeldy, plus the privacy and accessibility statement for this website.",
+    "h1": "Contact",
+    "lead": "The quickest way to reach me is through GitHub. I deliberately do not publish a phone number, a home address, grades or scanned documents on this website.",
+
+    "github_title": "GitHub — @dmshsh",
+    "github_sub": "Code, public projects and the repository of this website. Open an issue or start a discussion there.",
+    "github_label": "Open my GitHub profile in a new tab",
+    "kbtu_title": "KBTU",
+    "kbtu_sub": "I study at the Kazakh-British Technical University in Almaty, Information Systems programme.",
+    "kbtu_label": "Open the KBTU website in a new tab",
+
+    "note": "Please use GitHub rather than social networks for anything related to work or study. If you need a document or a reference, ask me there and I will send it directly instead of publishing it.",
+
+    "privacy_h2": "Privacy statement",
+    "pr_1_title": "What this website collects",
+    "pr_1_text": "Nothing. There are no forms, no comments, no cookies, no analytics and no advertising or tracking scripts. The only preferences stored are the language and the light or dark appearance you choose, and they stay in your own browser.",
+    "pr_2_title": "What the hosting provider sees",
+    "pr_2_text": "The website is served by InfinityFree free hosting over HTTPS. Like any web server, it keeps standard access logs that I neither read nor control.",
+    "pr_3_title": "What is published about me",
+    "pr_3_text": "Only information I chose to publish: my name, my university and programme, my previous lyceum, completed coursework, projects, interests and plans. My student identifier, contact telephone, address, grades and documents are not published.",
+    "pr_4_title": "Other people and third-party content",
+    "pr_4_text": "No photographs or personal data of other people are published. All graphics on the site are vector images I made for it, so there are no third-party fonts, scripts or images and nothing is loaded from another domain. Company and product names belong to their owners and are mentioned only to describe my own work.",
+    "pr_5_title": "Corrections and removal",
+    "pr_5_text": "If something here is inaccurate, or you believe your rights are affected, write to me on GitHub and I will correct or remove it.",
+
+    "a11y_h2": "Accessibility",
+    "a11y_text": "The site uses semantic landmarks and headings, works with the keyboard alone, keeps a visible focus indicator, targets WCAG 2.1 AA contrast, respects a reduced-motion preference and is tested on desktop and mobile widths. If you hit a barrier, please report it on GitHub."
+  },
+
+  "notfound": {
+    "title": "Page not found — Dinmukhammed Amangeldy",
+    "desc": "This page does not exist on dinmukhammed's personal website.",
+    "h1": "Page not found",
+    "lead": "The address you opened does not exist on this website. It may have been mistyped, or the page may have been renamed.",
+    "cta": "Go to the home page",
+    "hint": "You can also pick a language again:"
+  }
+}
