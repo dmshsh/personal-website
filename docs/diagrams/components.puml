@@ -1,0 +1,44 @@
+@startuml
+'Component diagram — build-time and run-time components
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+package "Build time (Node.js, zero dependencies)" {
+  [site.config.json] as CFG
+  [layout.html] as LAYOUT
+  [pages/*.html\n(6 page bodies)] as PAGES
+  [i18n/kk.json\ni18n/ru.json\ni18n/en.json] as I18N
+  [static/ (css, js, img, .htaccess)] as STATIC
+  [build.mjs] as BUILD
+  [tests/run-tests.mjs\n16 checks] as TESTS
+}
+
+package "Release artefact" {
+  folder "dist/" as DIST {
+    [index.html\n(language gateway)] as GATE
+    [kk/ ru/ en/\n6 pages each] as LOCALIZED
+    [404.html] as E404
+    [assets/css · assets/js · assets/img] as ASSETS
+    [.htaccess · robots.txt · sitemap.xml] as HOSTCFG
+  }
+}
+
+package "Run time (InfinityFree shared Apache)" {
+  [Apache + .htaccess\nHTTPS · UTF-8 · CSP · 404] as APACHE
+  [Visitor browser] as BROWSER
+  database "localStorage\ndimash.lang · dimash.theme" as LS
+}
+
+CFG --> BUILD
+LAYOUT --> BUILD
+PAGES --> BUILD
+I18N --> BUILD
+STATIC --> BUILD
+BUILD --> DIST : generates
+TESTS --> DIST : verifies
+DIST --> APACHE : FTP upload
+APACHE --> BROWSER : HTTPS
+BROWSER --> LS : reads / writes preferences
+GATE --> LOCALIZED : language routing
+LOCALIZED --> ASSETS : relative references
+@enduml

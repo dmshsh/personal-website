@@ -1,0 +1,33 @@
+%% Component diagram (Mermaid variant of components.puml)
+flowchart LR
+    subgraph Build["Build time — Node.js, zero dependencies"]
+        CFG[site.config.json]
+        LAYOUT[layout.html]
+        PAGES["pages/*.html — 6 bodies"]
+        I18N["i18n/kk · ru · en .json"]
+        STATIC["static/ css · js · img · .htaccess"]
+        BUILD[[build.mjs]]
+        TESTS[[tests/run-tests.mjs — 16 checks]]
+    end
+    subgraph Dist["Release artefact — dist/"]
+        GATE["index.html — language gateway"]
+        LOC["kk/ ru/ en/ — 6 pages each"]
+        E404[404.html]
+        ASSETS["assets/css · js · img"]
+        HOST[".htaccess · robots.txt · sitemap.xml"]
+    end
+    subgraph Run["Run time — InfinityFree shared Apache"]
+        APACHE["Apache + .htaccess<br/>HTTPS · UTF-8 · CSP · 404"]
+        BROWSER[Visitor browser]
+        LS[("localStorage<br/>dimash.lang · dimash.theme")]
+    end
+    CFG --> BUILD
+    LAYOUT --> BUILD
+    PAGES --> BUILD
+    I18N --> BUILD
+    STATIC --> BUILD
+    BUILD --> Dist
+    TESTS -. verifies .-> Dist
+    Dist -- FTP upload --> APACHE
+    APACHE -- HTTPS --> BROWSER
+    BROWSER <--> LS

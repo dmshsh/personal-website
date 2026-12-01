@@ -1,0 +1,37 @@
+%% Sitemap of the personal website — Mermaid source (editable)
+%% Render: https://mermaid.live or any Mermaid-capable viewer
+graph TD
+    ROOT["/ — language gateway<br/>(KK · RU · EN)"]
+
+    ROOT --> KK["/kk/ — Қазақша"]
+    ROOT --> RU["/ru/ — Русский"]
+    ROOT --> EN["/en/ — English"]
+
+    KK --> KK1["index.html — Басты бет"]
+    KK --> KK2["education.html — Білім"]
+    KK --> KK3["projects.html — Жобалар"]
+    KK --> KK4["interests.html — Қызығушылықтар"]
+    KK --> KK5["future.html — Жоспарлар"]
+    KK --> KK6["contact.html — Байланыс<br/>#privacy · #accessibility"]
+
+    RU --> RU1["index.html — Главная"]
+    RU --> RU2["education.html — Образование"]
+    RU --> RU3["projects.html — Проекты"]
+    RU --> RU4["interests.html — Интересы"]
+    RU --> RU5["future.html — Планы"]
+    RU --> RU6["contact.html — Контакты"]
+
+    EN --> EN1["index.html — Home"]
+    EN --> EN2["education.html — Education"]
+    EN --> EN3["projects.html — Projects"]
+    EN --> EN4["interests.html — Interests"]
+    EN --> EN5["future.html — Plans"]
+    EN --> EN6["contact.html — Contact"]
+
+    ERR["/404.html — trilingual error page"]
+    ERR -.-> KK1
+    ERR -.-> RU1
+    ERR -.-> EN1
+
+    KK1 -. "language switcher (same page)" .-> RU1
+    RU1 -. "language switcher (same page)" .-> EN1

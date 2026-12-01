@@ -1,0 +1,53 @@
+@startuml
+'Use-case diagram — personal website (TSIS #01)
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Visitor\n(recruiter, teacher, student)" as Visitor
+actor "Keyboard / screen-reader user" as A11yUser
+actor "Search engine crawler" as Crawler
+actor "Author\n(Dinmukhammed)" as Author
+
+rectangle "Personal website" {
+  usecase "Read profile and background" as UC1
+  usecase "Choose or switch language\n(KK / RU / EN)" as UC2
+  usecase "Browse projects with role and stack" as UC3
+  usecase "Check education and coursework" as UC4
+  usecase "Find a contact channel" as UC5
+  usecase "Read the privacy statement" as UC6
+  usecase "Navigate by keyboard only" as UC7
+  usecase "Switch light / dark appearance" as UC8
+  usecase "Index localized versions\n(canonical + hreflang)" as UC9
+  usecase "Land on a helpful 404 page" as UC10
+}
+
+rectangle "Authoring workflow" {
+  usecase "Edit content in one locale file" as UC11
+  usecase "Rebuild the site (npm run build)" as UC12
+  usecase "Run the automated checks (npm test)" as UC13
+  usecase "Deploy to InfinityFree over FTP" as UC14
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC8
+Visitor --> UC10
+A11yUser --> UC7
+A11yUser --> UC1
+Crawler --> UC9
+
+UC1 ..> UC2 : <<extend>>
+UC3 ..> UC2 : <<extend>>
+UC5 ..> UC6 : <<include>>
+
+Author --> UC11
+UC11 ..> UC12 : <<include>>
+UC12 ..> UC13 : <<include>>
+Author --> UC14
+UC14 ..> UC13 : <<include>>
+@enduml

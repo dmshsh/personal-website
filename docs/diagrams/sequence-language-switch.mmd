@@ -1,0 +1,33 @@
+%% Sequence diagram — a visitor switches language on a content page
+%% Mermaid source (editable). Covers US-02 / AC-03 / AC-04.
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant S as Apache on InfinityFree
+    participant J as site.js (progressive enhancement)
+    participant L as localStorage
+
+    V->>B: opens https://<site>/ru/projects.html
+    B->>S: GET /ru/projects.html
+    S-->>B: 200, text/html; charset=utf-8 (lang="ru", pre-rendered)
+    B->>J: DOMContentLoaded
+    J->>L: setItem("dimash.lang", "ru")
+    B-->>V: Russian project page, switcher shows ҚАЗ РУС ENG (РУС current)
+
+    V->>B: clicks "ҚАЗ" (href="../kk/projects.html")
+    J->>L: setItem("dimash.lang", "kk")
+    B->>S: GET /kk/projects.html
+    S-->>B: 200, lang="kk", same page in Kazakh
+    B-->>V: same section, Kazakh text, ҚАЗ marked aria-current="true"
+
+    Note over V,S: No JavaScript? The switcher is a plain link,<br/>so steps 5 and 6 still happen — only the memory is skipped.
+
+    V->>B: later, opens https://<site>/
+    B->>S: GET /index.html (language gateway)
+    S-->>B: 200, three language links
+    B->>J: gateway.js runs
+    J->>L: getItem("dimash.lang") → "kk"
+    J->>B: location.replace("kk/index.html")
+    B->>S: GET /kk/index.html
+    S-->>B: 200, Kazakh home page
