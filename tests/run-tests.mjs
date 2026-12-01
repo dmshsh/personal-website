@@ -278,7 +278,9 @@ check('T-A12', 'Colour contrast of the palette meets WCAG 2.1 AA', async () => {
 });
 
 check('T-A13', 'No third-party requests, no inline handlers, external links are safe', async () => {
-  const allowedLinkHosts = ['github.com', 'kbtu.edu.kz'];
+  /* The site's own public host appears in canonical and hreflang links. */
+  const ownHost = config.siteUrl ? new URL(config.siteUrl).hostname : null;
+  const allowedLinkHosts = ['github.com', 'kbtu.edu.kz', ...(ownHost ? [ownHost] : [])];
   for (const file of allHtml) {
     const html = await readDist(file);
     for (const m of html.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/g)) {
@@ -286,9 +288,15 @@ check('T-A13', 'No third-party requests, no inline handlers, external links are 
       if (url.protocol !== 'https:') throw new Error(`${file}: non-HTTPS resource ${m[1]}`);
       if (!allowedLinkHosts.includes(url.hostname)) throw new Error(`${file}: unexpected external host ${url.hostname}`);
     }
-    for (const m of html.matchAll(/<(?:img|script|link)[^>]*(?:src|href)="(https?:)?\/\/[^"]*"[^>]*>/g)) {
-      if (/<(img|script|link)/.test(m[0]) && /https?:\/\//.test(m[0]) && !/<a /.test(m[0])) {
-        throw new Error(`${file}: third-party asset ${m[0].slice(0, 60)}`);
+    /* Resources must be loaded relatively; only canonical/alternate/me links may
+       carry an absolute URL, and only to the site's own host or an allowed one. */
+    for (const tag of html.match(/<(?:img|script|link)\b[^>]*>/g) || []) {
+      const url = (tag.match(/(?:src|href)="(https?:\/\/[^"]+)"/) || [])[1];
+      if (!url) continue;
+      const isMetaLink = /<link\b/.test(tag) && /rel="(canonical|alternate)"/.test(tag);
+      if (!isMetaLink) throw new Error(`${file}: resource loaded from an absolute URL ${url}`);
+      if (ownHost && new URL(url).hostname !== ownHost) {
+        throw new Error(`${file}: canonical/alternate points at ${new URL(url).hostname}`);
       }
     }
     if (/\son(?:click|load|error|mouseover)=/.test(html)) throw new Error(`${file}: inline event handler found`);
@@ -296,7 +304,7 @@ check('T-A13', 'No third-party requests, no inline handlers, external links are 
       if (!/rel="[^"]*noopener/.test(a)) throw new Error(`${file}: target=_blank without rel=noopener`);
     }
   }
-  return 'all assets are same-origin, no inline handlers, every new-tab link uses rel="noopener"';
+  return `all assets are same-origin${ownHost ? ` (own host only in canonical/hreflang)` : ''}, no inline handlers, every new-tab link uses rel="noopener"`;
 });
 
 check('T-A14', 'Hosting configuration enforces HTTPS, UTF-8 and a custom error page', async () => {

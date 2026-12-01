@@ -1,0 +1,38 @@
+
+Automated checks — 2026-12-01 16:07:31 UTC
+==============================================================================
+PASS  T-A01  Build output contains every expected file
+            27 files present (18 localized pages)
+PASS  T-A02  Every page declares the language of its own content
+            18 pages carry the correct <html lang>
+PASS  T-A03  UTF-8 is declared in the first bytes of every document
+            20 documents declare UTF-8 within the first 200 bytes
+PASS  T-A04  Kazakh-specific characters survive the build
+            all 8 Kazakh letters render as UTF-8 text
+PASS  T-A05  Titles and meta descriptions are present, unique and sane
+            18 unique titles, all descriptions between 40 and 300 characters
+PASS  T-A06  No unresolved template placeholders in the output
+            no {{...}} tokens remain in any generated file
+PASS  T-A07  The three locales expose exactly the same keys, all non-empty
+            244 keys × 3 locales, no gaps and no empty strings
+PASS  T-A08  Content is actually translated, not copied between locales
+            153 prose strings distinct in all 3 languages, 74 short labels checked against English
+PASS  T-A09  Every internal link and in-page anchor resolves
+            284 internal links and anchors all resolve inside dist/
+PASS  T-A10  Language switcher is complete on every page and keeps the visitor in place
+            18 pages link to the same page in all 3 languages
+PASS  T-A16  The build is portable: no host-root paths except on the 404 page
+            pages use relative URLs only; 404.html intentionally uses root-absolute links
+PASS  T-A11  Accessibility basics: one h1, ordered headings, alt text, current page marked
+            single h1, no heading jumps, labelled images, skip links and one current nav item per page
+PASS  T-A12  Colour contrast of the palette meets WCAG 2.1 AA
+            15 colour pairs pass (lowest 4.78:1)
+PASS  T-A13  No third-party requests, no inline handlers, external links are safe
+            all assets are same-origin (own host only in canonical/hreflang), no inline handlers, every new-tab link uses rel="noopener"
+PASS  T-A14  Hosting configuration enforces HTTPS, UTF-8 and a custom error page
+            6 hosting rules verified in .htaccess, robots.txt present
+PASS  T-A15  Page weight stays within the performance budget
+            first view ≈ 29.9 kB (budget 120 kB), zero external requests
+==============================================================================
+16 passed, 0 failed, 16 total
+

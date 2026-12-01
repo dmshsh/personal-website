@@ -1,0 +1,3 @@
+$ node build.mjs   # with home.cta_projects removed from kk.json
+    throw new Error(`Missing translation "${path}" in locale "${locale}"`);
+Error: Missing translation "home.cta_projects" in locale "kk"

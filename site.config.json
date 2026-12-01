@@ -1,15 +1,49 @@
 {
-  "siteUrl": "",
+  "siteUrl": "https://dimash-dev.fwh.is",
   "githubProfile": "https://github.com/dmshsh",
   "githubRepo": "https://github.com/dmshsh/personal-website",
-  "languages": ["kk", "ru", "en"],
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
   "defaultLang": "en",
   "pages": [
-    { "id": "home",       "file": "index.html",      "template": "home.html",      "priority": "1.0" },
-    { "id": "education",  "file": "education.html",  "template": "education.html", "priority": "0.8" },
-    { "id": "projects",   "file": "projects.html",   "template": "projects.html",  "priority": "0.8" },
-    { "id": "interests",  "file": "interests.html",  "template": "interests.html", "priority": "0.6" },
-    { "id": "future",     "file": "future.html",     "template": "future.html",    "priority": "0.6" },
-    { "id": "contact",    "file": "contact.html",    "template": "contact.html",   "priority": "0.7" }
+    {
+      "id": "home",
+      "file": "index.html",
+      "template": "home.html",
+      "priority": "1.0"
+    },
+    {
+      "id": "education",
+      "file": "education.html",
+      "template": "education.html",
+      "priority": "0.8"
+    },
+    {
+      "id": "projects",
+      "file": "projects.html",
+      "template": "projects.html",
+      "priority": "0.8"
+    },
+    {
+      "id": "interests",
+      "file": "interests.html",
+      "template": "interests.html",
+      "priority": "0.6"
+    },
+    {
+      "id": "future",
+      "file": "future.html",
+      "template": "future.html",
+      "priority": "0.6"
+    },
+    {
+      "id": "contact",
+      "file": "contact.html",
+      "template": "contact.html",
+      "priority": "0.7"
+    }
   ]
 }

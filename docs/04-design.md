@@ -11,6 +11,8 @@
 /robots.txt   /sitemap.xml   /assets/{css,js,img}
 ```
 
+![Sitemap of the website](diagrams/png/sitemap.png)
+
 Depth is never more than two levels, and from any page every other page of the same
 language is one click away (header navigation), as is the same page in the two other
 languages (language switcher). Editable source: `docs/diagrams/sitemap.mmd`.
@@ -25,6 +27,14 @@ Low-fidelity wireframes are in `docs/diagrams/`:
 | `wireframe-desktop-content.svg` | Desktop, content page: heading, lead paragraph, timeline or card grid, table, note block |
 | `wireframe-mobile-home.svg` | 375 px, home page: brand, Menu button, language switcher, stacked hero and single-column cards |
 | `wireframe-mobile-menu.svg` | 375 px with the navigation menu expanded under the header |
+
+![Wireframe: desktop home page](diagrams/png/wireframe-desktop-home.png)
+
+![Wireframe: desktop content page](diagrams/png/wireframe-desktop-content.png)
+
+![Wireframe: mobile home page at 375 px](diagrams/png/wireframe-mobile-home.png)
+
+![Wireframe: mobile navigation menu expanded](diagrams/png/wireframe-mobile-menu.png)
 
 Layout rules taken from the wireframes: one content column of at most 44 rem for
 reading, a wider 64 rem band for the header, footer and card grids, and card grids
@@ -116,6 +126,12 @@ of a privacy control is not collecting the data.
 | Visitor and author goals | Use-case diagram | `docs/diagrams/usecase.puml` (PlantUML) | `docs/diagrams/usecase.svg` |
 | Build and runtime components | **Component diagram** | `docs/diagrams/components.puml` (PlantUML) + `components.mmd` (Mermaid) | `docs/diagrams/components.svg` |
 | Site structure | Sitemap graph | `docs/diagrams/sitemap.mmd` (Mermaid) | `docs/diagrams/sitemap.svg` |
+
+![Sequence diagram: switching language on a content page](diagrams/png/sequence-language-switch.png)
+
+![Component diagram: build time and run time](diagrams/png/components.png)
+
+![Use-case diagram](diagrams/png/usecase.png)
 
 The submission requires one use-case *or* sequence diagram and one component *or*
 class diagram; both required kinds are present, in editable text source, plus two
