@@ -97,3 +97,23 @@ table rather than being quietly reported as passed.
 | #03 Prototype review | First deployed/local version, repository structure, risks | Prototype accepted. Changed afterwards: relative URLs (D-01) so the same `dist/` works in a subdirectory; `dist/` committed to the repository so the deployed bytes are traceable to a commit. |
 | #04 Quality review | Traceability, executed tests, defects, agentic review, corrections | Changed afterwards: three agent findings accepted (empty-`alt` rule, `rel="noopener"` on new-tab links, CSP in `.htaccess`), one corrected (the agent's `localStorage` suggestion was reduced to a `try/catch` wrapper), one rejected with reasons (see `07-ai-workflow.md`). |
 | #05 Launch review | Public URL, final evidence, reflection, demonstration | Public URL, final commit identifier, screenshots and the 400–600 word reflection collected in `08-deployment.md` and `04_Demo.txt`. |
+
+## 2.6 Post-release change — v1.1.0
+
+After the first release the author decided not to publish the two commercial
+products he works on for an employer. They were removed from the projects page and
+from every other mention on the site (the home page's "what I am doing now" card,
+the "at a glance" experience card, and one achievement that described a module of
+one of those products). The projects page now lists the author's own side project
+in development, a study concept, three university projects and this website.
+
+The claim that rested on them — about a year of commercial development — is kept,
+because it is a fact about the author rather than about the products, but it is now
+stated with the stack and the kind of work instead of with product names, and the
+detail is offered in an interview. The content inventory in
+`03-content-privacy.md` records the decision and its reasoning, and the classification
+of those products moved from **public** to **omitted**.
+
+This is the kind of change the architecture was built for: the edit touched three
+locale files and two templates, the build regenerated all 18 pages, and the 18
+automated checks confirmed that the three languages stayed in step.

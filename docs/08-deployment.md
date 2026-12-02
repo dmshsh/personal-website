@@ -120,7 +120,7 @@ and I added check T-A16 so the same mistake cannot come back silently. That is t
 ended up trusting most: every defect became an automated check. Five of the
 eighteen exist only because something had already gone wrong.
 
-What I verified rather than assumed: that all 244 keys exist in all three locales
+What I verified rather than assumed: that every key exists in all three locales
 and none is empty; that every one of the 284 internal links resolves; that each of
 the eighteen pages declares its own language; that the Kazakh letters survive the
 upload to the host; that fifteen colour pairs meet WCAG AA contrast; that no

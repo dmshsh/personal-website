@@ -1,5 +1,5 @@
 
-Automated checks — 2026-12-02 09:20:02 UTC
+Automated checks — 2026-12-02 10:31:02 UTC
 ==============================================================================
 PASS  T-A01  Build output contains every expected file
             27 files present (18 localized pages)
@@ -14,9 +14,9 @@ PASS  T-A05  Titles and meta descriptions are present, unique and sane
 PASS  T-A06  No unresolved template placeholders in the output
             no {{...}} tokens remain in any generated file
 PASS  T-A07  The three locales expose exactly the same keys, all non-empty
-            244 keys × 3 locales, no gaps and no empty strings
+            233 keys × 3 locales, no gaps and no empty strings
 PASS  T-A08  Content is actually translated, not copied between locales
-            153 prose strings distinct in all 3 languages, 74 short labels checked against English
+            147 prose strings distinct in all 3 languages, 71 short labels checked against English
 PASS  T-A09  Every internal link and in-page anchor resolves
             284 internal links and anchors all resolve inside dist/
 PASS  T-A10  Language switcher is complete on every page and keeps the visitor in place
@@ -32,7 +32,7 @@ PASS  T-A13  No third-party requests, no inline handlers, external links are saf
 PASS  T-A14  Hosting configuration enforces HTTPS, UTF-8 and a custom error page
             6 hosting rules verified in .htaccess, robots.txt present
 PASS  T-A15  Page weight stays within the performance budget
-            first view ≈ 32.3 kB (budget 120 kB), zero external requests
+            first view ≈ 32.6 kB (budget 120 kB), zero external requests
 PASS  T-A17  Cached assets are referenced with a content version
             80 asset references resolve; every CSS and JS URL carries an 8-character content hash
 PASS  T-A18  No inline style attributes, so the strict CSP applies cleanly

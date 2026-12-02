@@ -156,7 +156,7 @@ build was served from a subdirectory. That defect is E-07 below.
 files with one shared key set, using only the facts the author supplied, with no
 invented employers, awards or dates."*
 
-**Response (substance).** `src/i18n/{kk,ru,en}.json`, 244 keys each — navigation,
+**Response (substance).** `src/i18n/{kk,ru,en}.json`, 244 keys each (233 after v1.1.0) — navigation,
 accessibility labels, page titles and meta descriptions, and the full content of
 six pages. Every project entry states my own role rather than the team's
 achievement; commercial repositories are marked "no public link" rather than

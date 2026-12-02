@@ -3,8 +3,8 @@
 ## 3.1 Content inventory (all three languages)
 
 Every string on the site comes from one of three locale files with an identical
-key set: `src/i18n/kk.json`, `src/i18n/ru.json`, `src/i18n/en.json` — 244 keys
-each, 732 strings in total. The table lists content blocks rather than individual
+key set: `src/i18n/kk.json`, `src/i18n/ru.json`, `src/i18n/en.json` — 233 keys
+each, 699 strings in total. The table lists content blocks rather than individual
 keys; "KK/RU/EN" states whether the block is complete in each language.
 
 | Block | Keys | KK | RU | EN | Origin | Owner | Licence / rights |
@@ -13,7 +13,7 @@ keys; "KK/RU/EN" states whether the block is complete in each language.
 | Language gateway and 404 text | `gateway.*`, `notfound.*` | ✓ | ✓ | ✓ | Written by the author | Author | © 2026 author |
 | Home: hero, "what I am doing now", "at a glance", page map | `home.*` | ✓ | ✓ | ✓ | Author's own biography | Author | © 2026 author |
 | Education: KBTU, Lyceum 165, eight completed subjects | `education.*` | ✓ | ✓ | ✓ | Author's own study record (from memory, no documents reproduced) | Author | © 2026 author |
-| Projects: Qolay, Jetker, Qlinque, Tiu, Inventory Shop, Food Delivery System, Smart Campus, this website | `projects.*` | ✓ | ✓ | ✓ | Author's own work experience | Author; product names belong to their owners | Descriptions © 2026 author; product names used nominatively |
+| Projects: Qlinque, Tiu, Inventory Shop, Food Delivery System, Smart Campus, this website | `projects.*` | ✓ | ✓ | ✓ | Author's own work experience | Author; product names belong to their owners | Descriptions © 2026 author; product names used nominatively |
 | Interests, achievements, extracurricular activities | `interests.*` | ✓ | ✓ | ✓ | Author's own | Author | © 2026 author |
 | Future plans | `future.*` | ✓ | ✓ | ✓ | Author's own | Author | © 2026 author |
 | Contact, privacy statement, accessibility statement | `contact.*` | ✓ | ✓ | ✓ | Written by the author | Author | © 2026 author |
@@ -46,7 +46,8 @@ the code (the texts stay under the author's copyright — see `LICENSE`).
 | Previous school (Specialized Physics and Mathematics Lyceum No. 165, Almaty) | **Public** | Required by the brief; the institution, without dates of attendance. |
 | City and country (Almaty, Kazakhstan) | **Public** | City-level only — useful for employers, not locating. |
 | Completed subjects and what was produced in them | **Public** | Required by the brief; described in the author's own words. |
-| Commercial projects (Qolay, Jetker, Qlinque) and the author's role | **Public** | Public products; only the author's own contribution is described. No client data, no internal architecture, no screenshots of private admin panels, no repository links. |
+| Employer's commercial products and the author's named role in them | **Omitted** | Decided after the first release and applied in v1.1.0: the products the author works on for an employer are not named on the site. They are the employer's to announce, a portfolio is not the place to tie them to one developer, and naming them adds nothing a reader needs. What remains is the honest substance — about a year of production development and the stack — with the detail offered in an interview instead. |
+| Own side project in development (Qlinque) and the author's role | **Public** | The author's own project, built with a team of four; only his own contribution is described, with no client data, no internal architecture and no repository link. |
 | Approximate professional experience ("about one year") | **Public** | Honest and non-specific; no employer contract details. |
 | Interests and hobbies | **Public** | Harmless and humanising. |
 | IELTS 7.0 result | **Public** | A self-reported language level, not a document; the certificate itself is not published. |

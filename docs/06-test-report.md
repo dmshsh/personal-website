@@ -36,7 +36,7 @@ Command: `npm run release` (build, then the checks). Full log:
 | T-A04 | Kazakh letters survive the build | PASS — ә ғ қ ң ө ұ ү і all present in `/kk/` |
 | T-A05 | Titles and descriptions | PASS — 18 unique titles, descriptions 40–300 characters |
 | T-A06 | No unresolved `{{…}}` placeholders | PASS |
-| T-A07 | Locale parity | PASS — 244 keys × 3 locales, no gaps, no empty strings |
+| T-A07 | Locale parity | PASS — 233 keys × 3 locales, no gaps, no empty strings |
 | T-A08 | Content really translated | PASS — prose distinct in all three languages; Kazakh values contain Cyrillic |
 | T-A09 | Internal links and anchors | PASS — 284 links resolve, including `#privacy` |
 | T-A10 | Language switcher | PASS — 18 pages × 3 languages, exactly one `aria-current` |
@@ -70,7 +70,7 @@ The build stops instead of shipping an empty button label. Log:
 | Previous high school | Education → Lyceum No. 165, Almaty | ✓ | ✓ | ✓ |
 | Completed subjects / learning portfolio | Education → table of eight subjects | ✓ | ✓ | ✓ |
 | Hobbies, achievements, extracurricular activities | Interests page, three sections | ✓ | ✓ | ✓ |
-| Projects or evidence of skills, links only when safe | Projects page, eight entries, private repositories marked | ✓ | ✓ | ✓ |
+| Projects or evidence of skills, links only when safe | Projects page, six entries, private repositories marked | ✓ | ✓ | ✓ |
 | Future study or career plans | Plans page, four horizons + study goals | ✓ | ✓ | ✓ |
 | Contact or professional links + short privacy statement | Contact page + footer link | ✓ | ✓ | ✓ |
 | Accessible navigation, meaningful titles, alt text, responsive layout | Every page (T-A05, T-A11, T-M02) | ✓ | ✓ | ✓ |

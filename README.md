@@ -46,7 +46,7 @@ src/
   pages/*.html         body of each of the six pages, rendered once per language
   gateway.html         root language gateway (trilingual)
   404.html             trilingual error page
-  i18n/{kk,ru,en}.json all text, one shared key set of 244 keys per language
+  i18n/{kk,ru,en}.json all text, one shared key set of 233 keys per language
   static/
     css/styles.css     design tokens, layout, components, light/dark, print
     js/site.js         progressive enhancement: menu, theme, language memory
