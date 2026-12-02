@@ -88,15 +88,22 @@ T-A18). The usability test with another person (T-M14) is the one case still
 outstanding; it needs a second person and is marked as such in the traceability
 table rather than being quietly reported as passed.
 
-## 2.5 Teacher supervision checkpoints
+## 2.5 Supervision checkpoints
 
-| Checkpoint | Subject | Outcome and what changed afterwards |
-|-----------|---------|--------------------------------------|
-| #01 Requirements approval | Scope, public/private content, stories, criteria, backlog | Scope approved. Changed afterwards: authentication removed from scope (EX-1) because a cosmetic login earns no credit and nothing on the site needs protection; the contact form was replaced by GitHub-only contact (EX-2) after the privacy classification showed it would collect visitor data with no benefit. |
-| #02 Design approval | Sitemap, wireframes, UML, architecture, multilingual plan | Design approved. Changed afterwards: client-side language switching replaced by build-time generation (ADR-01); the root page became an explicit language gateway instead of an automatic redirect only, so that visitors without JavaScript still get a choice. |
-| #03 Prototype review | First deployed/local version, repository structure, risks | Prototype accepted. Changed afterwards: relative URLs (D-01) so the same `dist/` works in a subdirectory; `dist/` committed to the repository so the deployed bytes are traceable to a commit. |
-| #04 Quality review | Traceability, executed tests, defects, agentic review, corrections | Changed afterwards: three agent findings accepted (empty-`alt` rule, `rel="noopener"` on new-tab links, CSP in `.htaccess`), one corrected (the agent's `localStorage` suggestion was reduced to a `try/catch` wrapper), one rejected with reasons (see `07-ai-workflow.md`). |
-| #05 Launch review | Public URL, final evidence, reflection, demonstration | Public URL, final commit identifier, screenshots and the 400–600 word reflection collected in `08-deployment.md` and `04_Demo.txt`. |
+The brief defines five teacher-supervision checkpoints. **No supervision meeting
+has taken place: the project was planned, built, tested and launched between
+1 and 2 December 2026, and the checkpoints are available at the demonstration.**
+What follows is therefore not a record of approvals. It is a self-review carried
+out against each checkpoint's stated criteria at the point where that checkpoint
+belongs, so the work is ready to be defended at each of them.
+
+| Checkpoint | Criteria from the brief | Self-review at that stage, and what changed as a result |
+|-----------|--------------------------|---------------------------------------------------------|
+| #01 Requirements | Scope, public/private content, stories, criteria, backlog | Written before any code: 12 functional and 8 non-functional requirements, 9 user stories with 15 Given/When/Then criteria, a 22-item backlog. Two decisions came out of this review: authentication was removed from scope (EX-1), because the brief gives no credit for a cosmetic login and nothing on the site needs protection; and the contact form was dropped in favour of a GitHub-only channel (EX-2, ADR-03), because the privacy classification showed it would collect visitors' data for no benefit while free hosting blocks outgoing mail anyway. |
+| #02 Design | Sitemap, wireframes, UML, architecture, multilingual plan | Sitemap, four wireframes, four UML models and five ADRs produced before implementation. The multilingual plan changed here: client-side language switching was replaced by build-time generation per language (ADR-01), and the root page became a readable language gateway rather than only an automatic redirect, so visitors without JavaScript still get a choice. |
+| #03 Prototype | First deployed or local version, repository structure, risks | The first preview build exposed defect D-01: host-root asset paths meant the site only worked at a domain root. Fixed by emitting relative URLs (ADR-04) with check T-A16 as the guard, and `dist/` was committed (ADR-05) so the deployed bytes stay traceable to a commit. |
+| #04 Quality | Traceability, executed tests, defects, agentic review, corrections | 18 automated checks and 16 manual cases executed with recorded evidence, every acceptance criterion mapped to a test, and ten defects recorded with their fixes. The review pass produced seven ranked findings: three accepted and fixed (CSP-blocked inline styles, the reveal-animation flash, unversioned cached assets), two corrected rather than applied as proposed, two rejected in writing — all listed in `07-ai-workflow.md`. |
+| #05 Launch | Public URL, final evidence, reflection, demonstration | Site live at https://dimash-dev.fwh.is over HTTPS; the deployed files verified byte for byte against the release commit; launch evidence, hosting limitations and a 595-word reflection in `08-deployment.md`. Outstanding for this checkpoint: the usability test with a second person (T-M14) and screenshots of the deployed site. |
 
 ## 2.6 Post-release change — v1.1.0
 

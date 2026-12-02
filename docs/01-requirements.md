@@ -3,7 +3,9 @@
 **Project:** trilingual personal website (Kazakh / Russian / English)
 **Author:** Dinmukhammed Amangeldy — KBTU, Information Systems, 3rd year
 **Course:** Software Engineering — TSIS #01 · group: Tuesday 16:00
-**Document status:** baseline approved at Checkpoint #01, updated after Checkpoint #04
+**Document status:** baseline written before implementation; updated after the
+quality review (see the self-review against the brief's checkpoints in
+`02-backlog.md`, section 2.5 — no supervision meeting has taken place yet)
 
 ---
 
