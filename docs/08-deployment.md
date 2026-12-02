@@ -37,25 +37,25 @@ earlier release can be restored by uploading that commit's `dist/` again.
 | Hosting | InfinityFree free hosting, account `if0_43585577`, free subdomain on `fwh.is`, wildcard SSL |
 | Protocol | HTTPS, with HTTP → HTTPS redirect (301) in `.htaccess` |
 | Final commit | recorded in `04_Demo.txt` (tag `v1.0.0`) |
-| Release tag | `v1.0.0` |
-| Launch date | 2026-12-01, re-verified 2026-12-02 |
+| Release tag | `v1.1.0` (v1.0.0 was the first launch) |
+| Launch date | 2026-12-01; v1.1.0 released and re-verified 2026-12-02 |
 | Pages published | 18 localized pages + language gateway + 404 page |
 | Total size | ≈206 kB for the whole site; ≈32 kB for a first view |
 | Verification log | `evidence/automated-checks-run.txt` (18 automated checks), `evidence/fail-fast-check.txt`, and the measured results of T-M01…T-M16 in `06-test-report.md` |
 
 ### Proof that the deployed site is the committed release
 
-After the final upload, nine files were fetched from the public host with caching
-disabled and their SHA-256 digests compared with the same files in `dist/` at the
-release commit. All nine match byte for byte, so the deployed site is provably the
+After the final upload (release v1.1.0), nine files were fetched from the public
+host with caching disabled and their SHA-256 digests compared with the same files
+in `dist/` at the release commit. All nine match byte for byte, so the deployed site is provably the
 artefact in the repository and not a hand-edited copy:
 
 | File on the host | SHA-256 (first 8 hex) | Bytes |
 |------------------|----------------------|-------|
 | `/index.html` | `2c511251` | 2 446 |
 | `/404.html` | `1e57e918` | 1 989 |
-| `/kk/index.html` | `469f5091` | 11 326 |
-| `/ru/projects.html` | `e21bd3f3` | 13 935 |
+| `/kk/index.html` | `3e8ee137` | 11 562 |
+| `/ru/projects.html` | `bee31229` | 11 951 |
 | `/en/contact.html` | `7db5a2a0` | 9 105 |
 | `/assets/css/styles.css` | `9428b88c` | 14 542 |
 | `/assets/js/site.js` | `8981c582` | 6 541 |

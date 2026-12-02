@@ -23,7 +23,7 @@ cover = f"""<section class="cover">
   <dt>Course</dt><dd>Software Engineering — TSIS #01</dd>
   <dt>Group</dt><dd>Tuesday 16:00</dd>
   <dt>Public URL</dt><dd><a href="{SITE}">{SITE}</a></dd>
-  <dt>Repository</dt><dd>github.com/dmshsh/personal-website (tag v1.0.0)</dd>
+  <dt>Repository</dt><dd>github.com/dmshsh/personal-website (tag v1.1.0)</dd>
   <dt>Final commit</dt><dd>{COMMIT}</dd>
   <dt>AI platform</dt><dd>Claude (Opus 5) — Claude Code / Claude app</dd>
   <dt>Submitted</dt><dd>2026-12-02</dd>
