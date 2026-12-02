@@ -257,6 +257,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .contact-list span { display: block; font-size: .87rem; color: var(--text-muted); }
 
 /* ---------- 7. Footer ---------- */
+/* The Content-Security-Policy is style-src 'self', which blocks inline style
+   attributes, so every one-off adjustment below lives in the stylesheet. */
+.site-footer p { margin: 0; }
+.site-footer p + p { margin-top: .15rem; }
+.site-footer .built { margin-top: .4rem; }
+.actions--center { justify-content: center; }
+.page-map { margin-top: 1rem; }
+.gateway__mark { border-radius: 16px; }
+.gateway__hint { margin-top: 1.4rem; }
+.notfound__heading { margin-top: 1rem; }
+
 .site-footer { border-top: 1px solid var(--border); background: var(--bg-soft); padding-block: 1.6rem; margin-top: 2.5rem; font-size: .9rem; color: var(--text-muted); }
 .site-footer__inner { max-width: var(--maxw-wide); margin-inline: auto; padding-inline: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; justify-content: space-between; }
 .site-footer a { color: var(--accent); }

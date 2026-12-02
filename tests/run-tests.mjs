@@ -352,6 +352,20 @@ check('T-A17', 'Cached assets are referenced with a content version', async () =
   return `${refs} asset references resolve; every CSS and JS URL carries an 8-character content hash`;
 });
 
+check('T-A18', 'No inline style attributes, so the strict CSP applies cleanly', async () => {
+  /* .htaccess sends style-src 'self', which blocks style="..." attributes: the
+     browser logs a CSP error and silently drops the declaration. Regression
+     guard for defect D-08, found on the deployed site. */
+  for (const file of allHtml) {
+    const html = await readDist(file);
+    const inline = html.match(/<[^>]+\sstyle="[^"]*"/g);
+    if (inline) throw new Error(`${file}: inline style attribute — ${inline[0].slice(0, 70)}`);
+  }
+  const htaccess = await readDist('.htaccess');
+  if (!/style-src 'self'/.test(htaccess)) throw new Error(".htaccess: style-src 'self' is no longer declared");
+  return `${allHtml.length} documents carry no inline style attribute; CSP keeps style-src 'self'`;
+});
+
 /* ------------------------------------------------------------------ runner */
 
 const stamp = new Date().toISOString().replace('T', ' ').slice(0, 19);

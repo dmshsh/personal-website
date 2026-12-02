@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow:
 
 Sitemap: https://dimash-dev.fwh.is/sitemap.xml

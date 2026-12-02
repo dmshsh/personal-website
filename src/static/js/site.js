@@ -116,12 +116,21 @@
   window.addEventListener('hashchange', function () { goToFragment(window.location.hash); });
 
   /* ---------- 5. Motion-safe reveal --------------------------------------- */
+  /* The stylesheet keeps .reveal visible until this script marks the document
+     with .js, so the page is readable when the script never loads. The script
+     is deferred, which means the browser has already painted by the time it
+     runs: if we simply hid every .reveal element here, the sections that are
+     already on screen would flash visible, hidden, then visible again. So
+     elements inside the first viewport are marked visible in the SAME
+     synchronous task, and only the ones further down are animated. */
   var motionOk = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var targets = document.querySelectorAll('.reveal');
+
   if (!motionOk || !('IntersectionObserver' in window)) {
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-visible'); });
     return;
   }
+
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -130,5 +139,10 @@
       }
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+
+  var fold = window.innerHeight || document.documentElement.clientHeight;
+  Array.prototype.forEach.call(targets, function (el) {
+    if (el.getBoundingClientRect().top < fold * 0.95) el.classList.add('is-visible');
+    else observer.observe(el);
+  });
 }());
