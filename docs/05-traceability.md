@@ -6,59 +6,61 @@ test. Automated checks (T-A*) run with `npm test`; manual checks (T-M*) follow
 Full run logs and evidence are in `06-test-report.md`.
 
 > **Status convention.** A row shows PASS only after the test has actually been
-> executed and its evidence recorded. Rows marked PENDING are waiting for the
-> deployment run against the public URL; they are updated — together with
-> `06-test-report.md` — as soon as that run happens.
+> executed and its evidence recorded. The deployment run against
+> **https://dimash-dev.fwh.is** was completed on 2026-12-01 and re-verified on
+> 2026-12-02; the only case still outstanding is T-M14, which needs a second
+> person and is marked accordingly.
 
 ## 5.1 Acceptance criteria → tests
 
 | Criterion | Requirement | Test(s) | Kind | Result |
 |-----------|-------------|---------|------|--------|
-| AC-01 | FR-03, FR-11 | T-A02, T-M08 | automated + manual | PASS (automated); T-M08 pending |
-| AC-02 | FR-11, NFR-08 | T-A04, T-A03, T-M05 | automated + manual | PASS (automated); T-M05 pending |
-| AC-03 | FR-02 | T-A10, T-M08 | automated + manual | PASS (automated); T-M08 pending |
+| AC-01 | FR-03, FR-11 | T-A02, T-M08 | automated + manual | PASS |
+| AC-02 | FR-11, NFR-08 | T-A04, T-A03, T-M05 | automated + manual | PASS |
+| AC-03 | FR-02 | T-A10, T-M08 | automated + manual | PASS |
 | AC-04 | FR-02, NFR-03 | T-A10 | automated | PASS |
-| AC-05 | NFR-01 | T-M02 | manual | PENDING |
-| AC-06 | FR-05, NFR-01 | T-M03 | manual | PENDING |
-| AC-07 | NFR-03 | T-A11, T-M04 | automated + manual | PASS (automated); T-M04 pending |
-| AC-08 | NFR-03 | T-M04 | manual | PENDING |
-| AC-09 | FR-08, NFR-04 | T-A09 (anchor `#privacy`), T-M01 | automated + manual | PASS (automated); T-M01 pending |
-| AC-10 | NFR-04 | T-A13, T-M09 | automated + manual | PASS (automated); T-M09 pending |
-| AC-11 | FR-06, NFR-08 | T-A14, T-M07 | automated + manual | PASS (automated); T-M07 pending |
+| AC-05 | NFR-01 | T-M02 | manual | PASS |
+| AC-06 | FR-05, NFR-01 | T-M03 | manual | PASS |
+| AC-07 | NFR-03 | T-A11, T-M04 | automated + manual | PASS |
+| AC-08 | NFR-03 | T-M04 | manual | PASS |
+| AC-09 | FR-08, NFR-04 | T-A09 (anchor `#privacy`), T-M01 | automated + manual | PASS |
+| AC-10 | NFR-04 | T-A13, T-M09 | automated + manual | PASS |
+| AC-11 | FR-06, NFR-08 | T-A14, T-M07 | automated + manual | PASS |
+| AC-09 (anchor) | FR-08 | T-A09, T-M16 | automated + manual | PASS (after defect D-06) |
 | AC-12 | FR-10, NFR-07 | T-A07, T-A08, T-A06 | automated | PASS |
 | AC-13 | NFR-08 | T-A07 + build-failure check (see 6.4, D-04) | automated | PASS |
-| AC-14 | NFR-06 | T-A15, T-M12 | automated + manual | PASS (automated); T-M12 pending |
-| AC-15 | FR-09, NFR-05 | T-A14, T-M10 | automated + manual | PASS (automated); T-M10 pending |
+| AC-14 | NFR-06 | T-A15, T-M12 | automated + manual | PASS |
+| AC-15 | FR-09, NFR-05 | T-A14, T-M10 | automated + manual | PASS |
 
 ## 5.2 Functional requirements → evidence
 
 | Requirement | Tests | Result |
 |-------------|-------|--------|
 | FR-01 trilingual content | T-A07, T-A08, T-A05 | PASS |
-| FR-02 switcher on every page | T-A10, T-M08 | PASS (automated); manual pending |
-| FR-03 root language gateway | T-A01, T-M08 | PASS (automated); manual pending |
-| FR-04 required content present | T-A09, T-M01 (content checklist in 6.3) | PASS (automated); manual pending |
-| FR-05 global navigation + mobile menu | T-A11, T-M01, T-M03 | PASS (automated); manual pending |
-| FR-06 custom trilingual 404 | T-A14, T-M07 | PASS (automated); manual pending |
-| FR-07 light/dark with persistence | T-M06 | PENDING |
-| FR-08 contact + privacy, no data collection | T-A13, T-M01, T-M09 | PASS (automated); manual pending |
-| FR-09 HTTPS on InfinityFree | T-A14, T-M10 | PASS (automated); manual pending |
-| FR-10 reproducible build + checks | T-A01…T-A16 | PASS |
+| FR-02 switcher on every page | T-A10, T-M08 | PASS |
+| FR-03 root language gateway | T-A01, T-M08 | PASS |
+| FR-04 required content present | T-A09, T-M01 (content checklist in 6.3) | PASS |
+| FR-05 global navigation + mobile menu | T-A11, T-M01, T-M03 | PASS |
+| FR-06 custom trilingual 404 | T-A14, T-M07 | PASS |
+| FR-07 light/dark with persistence | T-M06 | PASS |
+| FR-08 contact + privacy, no data collection | T-A13, T-M01, T-M09 | PASS |
+| FR-09 HTTPS on InfinityFree | T-A14, T-M10 | PASS |
+| FR-10 reproducible build + checks | T-A01…T-A18 | PASS |
 | FR-11 lang + UTF-8 per page | T-A02, T-A03, T-A04 | PASS |
-| FR-12 usable without JavaScript | T-M15 | PENDING |
+| FR-12 usable without JavaScript | T-M15 | PASS |
 
 ## 5.3 Non-functional requirements → evidence
 
 | Requirement | Tests | Result |
 |-------------|-------|--------|
-| NFR-01 responsiveness | T-M02, T-M03 | PENDING |
-| NFR-02 usability | T-M01, T-M14 | PENDING (T-M14 see note) |
-| NFR-03 accessibility | T-A11, T-A12, T-M04, T-M06 | PASS (automated); manual pending |
-| NFR-04 privacy | T-A13, T-M09 | PASS (automated); manual pending |
-| NFR-05 security | T-A14, T-M10, T-M11 | PASS (automated); manual pending |
-| NFR-06 performance | T-A15, T-M12 | PASS (automated); manual pending |
+| NFR-01 responsiveness | T-M02, T-M03 | PASS |
+| NFR-02 usability | T-M01, T-M14 | PASS for T-M01; T-M14 outstanding (see note) |
+| NFR-03 accessibility | T-A11, T-A12, T-M04, T-M06 | PASS |
+| NFR-04 privacy | T-A13, T-M09 | PASS |
+| NFR-05 security | T-A14, T-M10, T-M11 | PASS |
+| NFR-06 performance | T-A15, T-M12 | PASS |
 | NFR-07 maintainability | T-A06, T-A07, T-A08 + agentic review (`07-ai-workflow.md`) | PASS |
-| NFR-08 dependability / portability | T-A16, T-A06, T-M07, T-M13 | PASS (automated); manual pending |
+| NFR-08 dependability / portability | T-A16, T-A06, T-M07, T-M13 | PASS; T-M13 partial (two Chromium browsers only) |
 
 ## 5.4 Test inventory
 
@@ -94,7 +96,10 @@ Full run logs and evidence are in `06-test-report.md`.
 | T-M12 | Performance on the deployed host | manual |
 | T-M13 | Browser compatibility | manual |
 | T-M14 | Usability test with another person | manual |
+| T-A17 | Cached assets referenced with a content version | automated |
+| T-A18 | No inline style attributes, strict CSP applies | automated |
 | T-M15 | Site usable with JavaScript disabled | manual |
+| T-M16 | In-page anchor links land on the section | manual |
 
 **Note on T-M14.** The brief requires manual user testing with at least one other
 person. The session script, the task given to the tester and the observations are

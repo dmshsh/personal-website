@@ -135,7 +135,7 @@ def components():
         s.append(line(208, y + 22, 240, y + 22))
     s.append(node(238, 150, 70, 150, "", [], SOFT, ACCENT))
     s.append(f'<text x="273" y="225" font-size="12.5" fill="{INK}" text-anchor="middle" font-weight="bold" transform="rotate(-90 273 225)">build.mjs</text>')
-    s.append(node(48, 372, 260, 76, "tests/run-tests.mjs", ["16 automated checks", "verifies dist/ before deployment"], "#fdf3e8", "#d9a05b", 12))
+    s.append(node(48, 372, 260, 76, "tests/run-tests.mjs", ["18 automated checks", "verifies dist/ before deployment"], "#fdf3e8", "#d9a05b", 12))
     s.append(box(350, 46, 280, 420, "#f7f5f1", LINE, dash="6 4"))
     s.append(txt(490, 68, "Release artefact — dist/", 12, ACCENT, "middle", "bold"))
     arts = [("index.html", "language gateway"), ("kk/ · ru/ · en/", "6 pages each, pre-rendered"),
@@ -195,7 +195,7 @@ def usecase():
         s.append(uc(x, y, label, 300))
     s.append(uc(790, 115, "Edit one locale file", 180, 38))
     s.append(uc(790, 175, "npm run build", 180, 38))
-    s.append(uc(790, 235, "npm test (16 checks)", 180, 38))
+    s.append(uc(790, 235, "npm test (18 checks)", 180, 38))
     s.append(uc(790, 295, "Deploy over FTP", 180, 38))
     for y in (115, 165, 215, 265, 315, 365, 465):
         s.append(line(100, 125, 300, y, MUTED, arrow=False))

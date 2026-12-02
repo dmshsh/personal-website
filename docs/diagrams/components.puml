@@ -10,7 +10,7 @@ package "Build time (Node.js, zero dependencies)" {
   [i18n/kk.json\ni18n/ru.json\ni18n/en.json] as I18N
   [static/ (css, js, img, .htaccess)] as STATIC
   [build.mjs] as BUILD
-  [tests/run-tests.mjs\n16 checks] as TESTS
+  [tests/run-tests.mjs\n18 checks] as TESTS
 }
 
 package "Release artefact" {

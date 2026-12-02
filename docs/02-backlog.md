@@ -70,14 +70,23 @@ What changed during the iteration:
   were about 21 px high, under the 24 px WCAG 2.2 minimum. Padding increased;
   mobile navigation links raised to ≈44 px.
 
-**Iteration review:** 16 automated checks green, manual keyboard and mobile passes
+**Iteration review:** 18 automated checks green, manual keyboard and mobile passes
 done. **Retrospective action:** run the same manual checks again *on the deployed
 host*, because local success says nothing about the shared-hosting configuration.
 
 ## 2.4 Hardening pass
 
-Deployment to InfinityFree, deployed-site test run (T-M01…T-M12), peer test with
-another person, evidence collection, reflection. Delivered: B-18, B-19.
+Deployment to InfinityFree, deployed-site test run (T-M01…T-M16), evidence
+collection, reflection. Delivered: B-18, B-19.
+
+The deployed run paid for itself: four defects that local testing could not have
+found surfaced only on the host — the in-page anchor that did not scroll (D-06),
+month-long asset caching without versioning (D-07), inline styles silently
+dropped by the Content-Security-Policy (D-08), and the reveal animation flashing
+on every load (D-09). Three of them produced new automated checks (T-A16, T-A17,
+T-A18). The usability test with another person (T-M14) is the one case still
+outstanding; it needs a second person and is marked as such in the traceability
+table rather than being quietly reported as passed.
 
 ## 2.5 Teacher supervision checkpoints
 

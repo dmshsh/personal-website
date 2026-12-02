@@ -28,7 +28,7 @@ font, no analytics and no third-party request of any kind.
 ```bash
 node --version        # v18 or newer is enough; nothing else is required
 npm run build         # src/ + site.config.json  ->  dist/
-npm test              # 16 automated checks over dist/ and the locale files
+npm test              # 18 automated checks over dist/ and the locale files
 npm run serve         # build, then serve dist/ on http://localhost:8080
 npm run release       # build + test, the command to run before every upload
 ```
@@ -55,7 +55,7 @@ src/
     .htaccess          HTTPS redirect, UTF-8, security headers, caching, 404
     robots.txt
 tests/
-  run-tests.mjs        16 automated checks (T-A01 … T-A16)
+  run-tests.mjs        18 automated checks (T-A01 … T-A16)
   serve.mjs            local static server that mimics the host
 docs/
   01-requirements.md   audience, scope, constraints, risks, FR/NFR, user stories

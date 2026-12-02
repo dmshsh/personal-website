@@ -80,7 +80,7 @@ switcher still switches languages, because it is made of ordinary links.
 | `site.js` | Mobile menu, theme toggle, language memory, reveal animation | run time |
 | `gateway.js` | Language routing on the root page only | run time |
 | `.htaccess` | HTTPS redirect, charset, error document, security headers, caching | run time |
-| `tests/run-tests.mjs` | 16 automated checks over `dist/` and the locale files | verification |
+| `tests/run-tests.mjs` | 18 automated checks over `dist/` and the locale files | verification |
 | `tests/serve.mjs` | Local static server that mimics the host's index and 404 behaviour | verification |
 
 ### Navigation
@@ -170,7 +170,7 @@ would have produced a layout faster.
 `dependencies` and `devDependencies`; system fonts only.
 **Trade-offs.** Writing ~450 lines of CSS by hand took longer than composing utility
 classes, and there is no component library to borrow from, so a future redesign is
-more work. In exchange: the first view is ≈30 kB instead of several hundred, there
+more work. In exchange: the first view is ≈32 kB instead of several hundred, there
 is no third-party request (so no visitor data leaves the origin, which NFR-04
 demands), there is no supply-chain or licence-compliance surface, nothing can break
 when a CDN changes, and the whole stylesheet is small enough for the author to

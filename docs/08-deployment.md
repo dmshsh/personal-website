@@ -5,16 +5,23 @@
 1. **Account and subdomain.** A free InfinityFree account was created and the free
    subdomain `dimash-dev` registered on one of the provider's own domains. No
    domain and no hosting plan was purchased, as the brief requires.
-2. **SSL.** The free SSL certificate for the subdomain was issued and activated in
-   the control panel, so the site answers on `https://`.
+2. **SSL.** No certificate had to be ordered: InfinityFree now answers that free
+   subdomains "no longer support custom SSL certificates and are automatically
+   protected by a system-wide wildcard SSL", so `https://dimash-dev.fwh.is`
+   worked as soon as the account existed. This was verified rather than assumed —
+   see T-M10.
 3. **Build.** `npm run release` on the development machine: the build regenerates
-   `dist/` from `src/`, and the 16 automated checks must report `16 passed,
+   `dist/` from `src/`, and the 18 automated checks must report `16 passed,
    0 failed` before anything is uploaded.
-4. **Upload.** The **contents** of `dist/` (not the folder itself) were uploaded
-   into `htdocs/` over FTP — the 20 HTML files, `assets/`, `robots.txt`,
-   `sitemap.xml` and the hidden `.htaccess`. `.htaccess` is easy to miss because
-   FTP clients hide dotfiles by default; without it there is no HTTPS redirect, no
-   custom 404 and no security headers.
+4. **Upload.** `dist/` was packed into a single archive and uploaded into
+   `htdocs/` with the control panel's "Upload & Unzip" action, which extracts it in
+   place — 20 HTML files, `assets/`, `robots.txt`, `sitemap.xml` and the hidden
+   `.htaccess`. Two details matter here. The archive must contain the *contents* of
+   `dist/`, not the folder itself, or the site ends up one directory too deep. And
+   `.htaccess` must really be in the archive: FTP clients and file managers hide
+   dotfiles by default, and without it there is no HTTPS redirect, no custom 404 and
+   no security headers. The file manager session is opened from the dashboard and
+   expires quickly, so it has to be reopened from there rather than from a saved URL.
 5. **Verification.** The manual test plan (`tests/manual-test-plan.md`,
    T-M01…T-M15) was then executed **against the public URL**, and the results
    recorded in `06-test-report.md`.
@@ -26,18 +33,26 @@ earlier release can be restored by uploading that commit's `dist/` again.
 
 | Item | Value |
 |------|-------|
-| Public URL | *(recorded in `04_Demo.txt` — the single source of truth for the submission)* |
-| Hosting | InfinityFree free hosting, free subdomain, free SSL |
+| Public URL | **https://dimash-dev.fwh.is** |
+| Hosting | InfinityFree free hosting, account `if0_43585577`, free subdomain on `fwh.is`, wildcard SSL |
 | Protocol | HTTPS, with HTTP → HTTPS redirect (301) in `.htaccess` |
-| Final commit | *(recorded in `04_Demo.txt`)* |
+| Final commit | recorded in `04_Demo.txt` (tag `v1.0.0`) |
 | Release tag | `v1.0.0` |
-| Launch date | *(recorded in `04_Demo.txt`)* |
+| Launch date | 2026-12-01, re-verified 2026-12-02 |
 | Pages published | 18 localized pages + language gateway + 404 page |
-| Total size | ≈206 kB for the whole site; ≈30 kB for a first view |
-| Screenshots | `evidence/` — desktop and mobile, in all three languages, plus the deployed 404 page |
+| Total size | ≈206 kB for the whole site; ≈32 kB for a first view |
+| Verification log | `evidence/automated-checks-run.txt` (18 automated checks), `evidence/fail-fast-check.txt`, and the measured results of T-M01…T-M16 in `06-test-report.md` |
 
 ## 8.3 Known hosting limitations
 
+* **DNS propagation.** The control panel warns that a new subdomain can take up
+  to 72 hours to be reachable everywhere. It answered within minutes from Almaty,
+  but a reviewer on a different network may hit a stale resolver.
+* **Aggressive HTML caching plus a first-visit redirect.** The host appends `?i=1`
+  on a first visit and caches HTML for an hour, so a change can appear to be
+  missing right after an upload. During testing this produced one false alarm: a
+  page already updated on the server was still being served from the browser cache.
+  Asset URLs now carry a content hash (D-07), but HTML still needs a hard reload.
 * **Free shared hosting.** Response times vary with the shared server's load, and
   InfinityFree suspends accounts that exceed daily limits or stay inactive for a
   long time. The site is static and tiny, so limits are unlikely to be reached,
@@ -83,8 +98,8 @@ The second change came from a defect I created myself. Asset and link URLs were
 host-root absolute, which worked perfectly on my machine and broke the moment the
 build was served from a subdirectory. Making every URL relative (ADR-04) fixed it,
 and I added check T-A16 so the same mistake cannot come back silently. That is the pattern I
-ended up trusting most: every defect became an automated check. Three of the
-sixteen exist only because something had already gone wrong.
+ended up trusting most: every defect became an automated check. Five of the
+eighteen exist only because something had already gone wrong.
 
 What I verified rather than assumed: that all 244 keys exist in all three locales
 and none is empty; that every one of the 284 internal links resolves; that each of

@@ -1,0 +1,86 @@
+TSIS #01 — Software Engineering — demo and access information
+==============================================================
+
+Student        : Amangeldy Dinmukhammed (Dimash)
+Programme      : Information Systems, 3rd year — KBTU, Almaty
+Group          : Tuesday 16:00
+Submitted      : 2026-12-02
+
+1. PUBLIC URL
+-------------
+https://dimash-dev.fwh.is
+
+  Hosting   : InfinityFree free hosting, free subdomain on fwh.is
+  Account   : if0_43585577
+  HTTPS     : yes — plain HTTP is redirected to HTTPS with a 301.
+              Free InfinityFree subdomains are covered by the provider's
+              system-wide wildcard certificate, so no certificate was ordered.
+  Launched  : 2026-12-01, re-verified 2026-12-02
+
+  Direct entry points:
+    https://dimash-dev.fwh.is/            language gateway (KK / RU / EN)
+    https://dimash-dev.fwh.is/kk/         Kazakh version
+    https://dimash-dev.fwh.is/ru/         Russian version
+    https://dimash-dev.fwh.is/en/         English version
+    https://dimash-dev.fwh.is/no-such-page.html   trilingual 404 page (status 404)
+
+2. REPOSITORY AND FINAL COMMIT
+------------------------------
+Repository     : https://github.com/dmshsh/personal-website
+Release tag    : v1.0.0
+Final commit   : 5d4a15f00f7fc0ded94c79e8a110484c5a820221
+Build command  : npm run release   (= node build.mjs && node tests/run-tests.mjs)
+Node version   : 18 or newer; the project has no dependencies to install.
+
+The deployed bytes are the contents of dist/ at that commit, uploaded into
+htdocs/ with the control panel's "Upload & Unzip" action.
+
+3. TEST CREDENTIALS
+-------------------
+None. The website has no authentication, no admin area, no forms and no
+database, so there is nothing to log into. This is a deliberate scope decision
+(EX-1 and ADR-03 in the report): nothing published needs protection, and a login
+that protects nothing would be a liability rather than a feature.
+
+The only data stored anywhere is in the visitor's own browser: the chosen
+language (dimash.lang) and the light or dark appearance (dimash.theme).
+
+4. HOW TO CHECK THE MAIN REQUIREMENTS QUICKLY
+---------------------------------------------
+  Three languages      : open any page and use the KK / RU / EN switcher in the
+                         header — it opens the SAME page in the other language.
+  Language declaration : view source; /kk/ pages carry <html lang="kk">, and so on.
+  Responsive layout    : narrow the window below 768 px; the navigation collapses
+                         behind the "Menu" button.
+  Keyboard only        : load a page and press Tab once — the first stop is a
+                         visible "skip to main content" link.
+  Error page           : open any address that does not exist (status 404).
+  Privacy statement    : /en/contact.html#privacy (and the same page in KK and RU).
+
+5. KNOWN LIMITATIONS
+--------------------
+  * Kazakh is written and reviewed by the author at A2 level. The content is
+    complete and consistent, but a native reviewer would improve the phrasing.
+  * Browser testing covered two Chromium-based browsers thoroughly; Firefox and
+    Safari were not tested.
+  * The usability test with a second person (case T-M14 in the test plan) is the
+    one planned test not yet executed; it is marked as outstanding in the
+    traceability table rather than reported as passed.
+  * Free shared hosting: no availability guarantee, no access to server logs or
+    to the TLS configuration, and InfinityFree suspends accounts that exceed
+    daily limits. A new subdomain can take up to 72 hours to resolve everywhere.
+  * The host appends "?i=1" on a first visit and caches HTML for an hour, so a
+    freshly uploaded change may need a hard reload. CSS and JavaScript URLs carry
+    a content hash, so those always update immediately.
+  * Deployment is a manual upload; there is no CI/CD on the host. A GitHub
+    Actions workflow that runs the checks on every push is the next improvement
+    (backlog item B-22).
+  * No analytics of any kind, so there are no visitor statistics to show.
+
+6. SUBMISSION PACKAGE
+---------------------
+  01_Report.pdf        requirements, backlog, privacy and ethics, design and UML,
+                       traceability, test execution, AI workflow, launch, reflection
+  02_Source            repository above (or the attached archive of the same commit)
+  03_AI_Evidence.pdf   ten AI exchanges with exact prompts, outputs and evaluation
+  04_Demo.txt          this file
